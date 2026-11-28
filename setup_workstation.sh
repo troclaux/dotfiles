@@ -51,6 +51,23 @@ fi
 
 log() { printf '\n\033[1;32m==>\033[0m %s\n' "$1"; }
 
+# Progress: each section calls step, which prints a bar like
+# [########------------] 3/8 Setting up zsh (1m05s elapsed)
+TOTAL_STEPS=6 # base packages, zsh, configs, font, helper scripts, Node and Neovim
+for enabled in $WITH_KITTY $WITH_SWAY $WITH_EXTRAS $WITH_FLATPAKS $WITH_DEV; do
+	if $enabled; then TOTAL_STEPS=$((TOTAL_STEPS + 1)); fi
+done
+if $NVIM_ONLY; then TOTAL_STEPS=2; fi
+STEP=0
+step() {
+	STEP=$((STEP + 1))
+	local bar
+	printf -v bar '%*s' $((STEP * 20 / TOTAL_STEPS)) ''
+	printf -v bar '%-20s' "${bar// /#}"
+	printf '\n\033[1;34m[%s] %d/%d %s\033[0m (%dm%02ds elapsed)\n' \
+		"${bar// /-}" "$STEP" "$TOTAL_STEPS" "$1" $((SECONDS / 60)) $((SECONDS % 60))
+}
+
 # Ask for the sudo password once, then keep refreshing sudo's timestamp in the
 # background so long steps don't make it expire and ask again.
 sudo -v
@@ -131,6 +148,7 @@ mkdir -p "$HOME/.config"
 # Base packages
 # ---------------------------------------------------------------------------
 
+step "Base packages"
 log "Updating package cache"
 case "$PKG_MGR" in
 apt) sudo apt-get update ;;
@@ -142,6 +160,7 @@ esac
 if $NVIM_ONLY; then
 	# install_node.sh needs curl, and linking the mise config needs stow
 	install_pkgs curl stow
+	step "Node and Neovim"
 	setup_node_and_nvim
 	log "Done."
 	exit 0
@@ -161,6 +180,7 @@ fi
 # zsh
 # ---------------------------------------------------------------------------
 
+step "zsh"
 log "Setting up zsh"
 case "$PKG_MGR" in
 apt) install_pkgs zsh passwd trash-cli ;;
@@ -186,6 +206,7 @@ done
 # tmux, gitconfig, gtk
 # ---------------------------------------------------------------------------
 
+step "tmux, gitconfig and gtk"
 log "Setting up tmux config"
 backup_if_present "$HOME/.tmux.conf"
 (cd "$DOTFILES_DIR" && stow tmux)
@@ -203,6 +224,7 @@ backup_if_present "$HOME/.config/gtk-3.0/gtk.css"
 # JetBrainsMono Nerd Font (kitty uses it)
 # ---------------------------------------------------------------------------
 
+step "JetBrainsMono Nerd Font"
 # not grep -q: exiting early would make fc-list fail with SIGPIPE under pipefail
 if ! fc-list | grep "JetBrainsMono Nerd Font" >/dev/null; then
 	log "Installing JetBrainsMono Nerd Font"
@@ -218,6 +240,7 @@ fi
 # Helper scripts -> /usr/local/bin
 # ---------------------------------------------------------------------------
 
+step "Helper scripts"
 log "Symlinking helper scripts into /usr/local/bin"
 sudo mkdir -p /usr/local/bin
 for name in sl tmux-windowizer tmux-sessionizer tmux-vimionizer tmux-cht.sh gclone; do
@@ -229,6 +252,7 @@ done
 # ---------------------------------------------------------------------------
 
 if $WITH_KITTY; then
+	step "kitty"
 	log "Setting up kitty"
 	install_pkgs kitty
 	backup_if_present "$HOME/.config/kitty"
@@ -240,6 +264,7 @@ fi
 # ---------------------------------------------------------------------------
 
 if $WITH_SWAY; then
+	step "sway"
 	# Sway becomes an extra session in the login screen's session menu. No display
 	# manager is installed or enabled and the default session isn't changed.
 	log "Setting up sway"
@@ -284,6 +309,7 @@ fi
 # ---------------------------------------------------------------------------
 
 if $WITH_EXTRAS; then
+	step "Extra CLI tools"
 	log "Installing extra packages"
 	install_pkgs bat htop btop gnome-tweaks ffmpeg yt-dlp rsync rclone openssl
 	case "$PKG_MGR" in
@@ -298,6 +324,7 @@ fi
 # ---------------------------------------------------------------------------
 
 if $WITH_FLATPAKS; then
+	step "Flatpak apps"
 	log "Installing Flatpak apps"
 	install_pkgs flatpak
 	sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
@@ -328,6 +355,7 @@ fi
 # ---------------------------------------------------------------------------
 
 if $WITH_DEV; then
+	step "Dev tools"
 	log "Setting up VS Code"
 	case "$PKG_MGR" in
 	apt)
@@ -397,6 +425,7 @@ fi
 # Node and Neovim
 # ---------------------------------------------------------------------------
 
+step "Node and Neovim"
 setup_node_and_nvim
 
 log "Done. Restart your shell (or run 'exec zsh')."
