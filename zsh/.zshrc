@@ -173,6 +173,7 @@ alias vh='fc $(history | fzf --tac | awk "{print \$1}")'
 alias vf='file=$(fd --type f --hidden --exclude .git --max-depth 4 . ~ | fzf) && nvim "$file"'
 
 alias dnf="dnf5"
+alias cl="claude"
 alias lr="ls -R"
 alias py="python3"
 alias clipboard="wl-copy && echo '📋 Copied to clipboard!'"
@@ -266,3 +267,5 @@ complete -o nospace -C /usr/bin/terraform terraform
 
 # zoxide: z <dir>, zi to pick with fzf. Must come after compinit
 eval "$(zoxide init zsh)"
+
+alias ink='~/llm/llama.cpp/llama-server -m ~/llm/models/Inkling-2-Mini-UD-IQ3_XXS.gguf -dev Vulkan0 -ngl 99 -c 16384'
