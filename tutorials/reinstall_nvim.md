@@ -13,26 +13,25 @@ It needs `sudo`, and works on distros with `apt-get` or `dnf`.
 ## What it does
 
 1. Removes the Neovim package and any source-built copy in `/usr/local`.
-2. Removes the Neovim config link, plugins and caches, and the link to the OpenCode config.
+2. Removes the Neovim config link, plugins and caches.
 3. Installs Neovim and its dependencies from the package manager.
 4. Links the configs again with stow, which replaces any broken or stale link.
-5. Installs the OpenCode CLI if it's missing.
+5. Installs the Claude Code CLI if it's missing.
 6. Installs plugins at the versions in `lazy-lock.json`.
 
 ## What it keeps
 
 - **Neovim data:** undo history, swap files and shada.
-- **OpenCode data:** the CLI, sessions and credentials.
+- **Claude Code data:** the CLI, sessions and login.
 - **The dotfiles repo:** only links in `~/.config` are removed, so the config in this repo isn't touched.
 
 ## What it replaces
 
-If `~/.config/nvim` or `~/.config/opencode/opencode.jsonc` is a regular file or folder instead of a link, the script deletes it and links the version in this repo. Move any local edits into the repo before you run it.
+If `~/.config/nvim` is a regular folder instead of a link, the script deletes it and links the version in this repo. Move any local edits into the repo before you run it.
 
 ## After it runs
 
-- **API key:** set `ANTHROPIC_API_KEY` in `~/.env.zsh`, or `opencode.nvim` can't reach Claude.
-- **Open shells:** run `exec zsh` in shells opened before OpenCode was installed. Otherwise, Neovim started from them can't find `opencode`.
+- **Log in:** run `claude` once and log in, or `claudecode.nvim` can't reach Claude.
 
 ## If it fails
 

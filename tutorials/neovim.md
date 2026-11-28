@@ -135,17 +135,23 @@ Install the adapter first with `:MasonInstall debugpy`.
 | `Space dr` | Toggle the REPL |
 | `Space dq` | Stop |
 
-### AI (opencode)
+### AI (Claude Code)
 
-Needs `ANTHROPIC_API_KEY` in `~/.env.zsh`.
+Runs the `claude` CLI in a split, using your Claude subscription. Log in once with `claude` in a terminal.
 
 | Keys | Action |
 | --- | --- |
-| `Space ag` | Toggle the opencode window |
-| `Space ac` | New session |
-| `Space a/` | Quick chat about the current code |
-| `Space ay` in visual mode | Add the selection to the context |
-| `Ctrl+s` | Send the prompt |
+| `Space ac` | Toggle the Claude window |
+| `Space af` | Focus the Claude window |
+| `Space ar` | Resume a past session |
+| `Space aC` | Continue the last session |
+| `Space am` | Pick the model |
+| `Space ab` | Add the current file to the context |
+| `Space as` in visual mode | Send the selection to Claude |
+| `Space as` in a file explorer | Add the file under the cursor to the context |
+| `Space aa` / `Space ad` | Accept / reject the proposed diff |
+| `:w` / `:q` in a diff | Accept / reject it, after any edits of your own |
+| `Ctrl+\ Ctrl+n` | Leave terminal mode in the Claude window |
 
 ### Markdown
 

@@ -64,7 +64,6 @@ Each top-level config folder is a [GNU Stow](https://www.gnu.org/software/stow/)
 | `gitconfig` | `~/.gitconfig` and `~/.config/git/allowed_signers` (use `stow --no-folding gitconfig`) |
 | `nvim`, `kitty`, `sway`, `waybar`, `fuzzel` | `~/.config/<package>` |
 | `gtk` | `~/.config/gtk-3.0/gtk.css` (use `stow --no-folding gtk`) |
-| `opencode` | `~/.config/opencode/opencode.jsonc` (use `stow --no-folding opencode`) |
 | `mise` | `~/.config/mise/config.toml` (use `stow --no-folding mise`) |
 
 To link a package by hand, run `stow <package>` from this directory.
@@ -106,7 +105,7 @@ This config needs Neovim 0.12 or later, because it uses the `main` branch of `nv
 
 Besides the plugins and treesitter parsers, the script installs the Mason packages in its `MASON_PACKAGES` list: the language servers, formatters and linters this config uses. Install any other Mason tool by hand with `:Mason`.
 
-The script also installs the OpenCode CLI if it's missing and links its config for `opencode.nvim`. OpenCode reads `ANTHROPIC_API_KEY` from the environment, so keep the key in `~/.env.zsh`.
+The script also installs the Claude Code CLI if it's missing, for `claudecode.nvim`. Run `claude` once to log in with your Claude subscription.
 
 `nvim/.config/nvim/lua/` is organized by topic:
 

@@ -2,7 +2,7 @@ return {
 	{
 		"MeanderingProgrammer/render-markdown.nvim",
 		dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-mini/mini.icons" },
-		ft = { "markdown", "opencode_output" },
+		ft = "markdown",
 		-- only triggers the load; config replaces it with the Snacks toggle
 		keys = {
 			{ "<leader>um", desc = "Toggle Markdown Render" },
@@ -24,59 +24,52 @@ return {
 		---@module 'render-markdown'
 		---@type render.md.UserConfig
 		opts = {
-			file_types = { "markdown", "opencode_output" },
+			file_types = { "markdown" },
 			overrides = {
 				filetype = {
 					markdown = { enabled = false },
-					opencode_output = { anti_conceal = { enabled = false } },
 				},
 			},
 		},
 	},
 	{
-		"sudo-tee/opencode.nvim",
-		-- opencode creates the real mappings when it loads; these only trigger the load
-		cmd = "Opencode",
+		"coder/claudecode.nvim",
+		dependencies = { "folke/snacks.nvim" },
+		opts = {},
+		-- lets :ClaudeCode and friends load the plugin before any key is pressed
+		cmd = {
+			"ClaudeCode",
+			"ClaudeCodeFocus",
+			"ClaudeCodeSelectModel",
+			"ClaudeCodeAdd",
+			"ClaudeCodeSend",
+			"ClaudeCodeTreeAdd",
+			"ClaudeCodeStatus",
+			"ClaudeCodeStart",
+			"ClaudeCodeStop",
+			"ClaudeCodeOpen",
+			"ClaudeCodeClose",
+			"ClaudeCodeDiffAccept",
+			"ClaudeCodeDiffDeny",
+			"ClaudeCodeCloseAllDiffs",
+		},
 		keys = {
-			{ "<leader>ag", desc = "Toggle Opencode window" },
-			{ "<leader>a/", mode = { "n", "x" }, desc = "Quick chat with current context" },
-			{ "<leader>ay", mode = "x", desc = "Add visual selection to context" },
-		},
-		dependencies = {
-			"saghen/blink.cmp",
-			"MeanderingProgrammer/render-markdown.nvim",
-		},
-		opts = {
-			preferred_picker = "snacks",
-			keymap_prefix = "<leader>a",
-			keymap = {
-				-- use the default <leader>o names here, keymap_prefix rewrites them to <leader>a
-				editor = {
-					["<leader>oc"] = { "open_input_new_session", desc = "Open input (new session)" },
-					["<leader>oI"] = false,
-				},
-				input_window = {
-					["<C-s>"] = { "submit_input_prompt", mode = { "n", "i" }, desc = "Submit prompt" },
-					-- cycle through every window like <C-w>w instead of only input/output
-					["<tab>"] = {
-						function()
-							vim.cmd("wincmd w")
-						end,
-						mode = { "n" },
-						desc = "Next window",
-						defer_to_completion = true,
-					},
-				},
-				output_window = {
-					["<tab>"] = {
-						function()
-							vim.cmd("wincmd w")
-						end,
-						mode = { "n" },
-						desc = "Next window",
-					},
-				},
+			{ "<leader>a", nil, desc = "AI/Claude Code" },
+			{ "<leader>ac", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude" },
+			{ "<leader>af", "<cmd>ClaudeCodeFocus<cr>", desc = "Focus Claude" },
+			{ "<leader>ar", "<cmd>ClaudeCode --resume<cr>", desc = "Resume Claude" },
+			{ "<leader>aC", "<cmd>ClaudeCode --continue<cr>", desc = "Continue Claude" },
+			{ "<leader>am", "<cmd>ClaudeCodeSelectModel<cr>", desc = "Select Claude model" },
+			{ "<leader>ab", "<cmd>ClaudeCodeAdd %<cr>", desc = "Add current buffer" },
+			{ "<leader>as", "<cmd>ClaudeCodeSend<cr>", mode = "v", desc = "Send to Claude" },
+			{
+				"<leader>as",
+				"<cmd>ClaudeCodeTreeAdd<cr>",
+				desc = "Add file",
+				ft = { "NvimTree", "neo-tree", "oil", "minifiles", "netrw", "snacks_picker_list" },
 			},
+			{ "<leader>aa", "<cmd>ClaudeCodeDiffAccept<cr>", desc = "Accept diff" },
+			{ "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny diff" },
 		},
 	},
 	{

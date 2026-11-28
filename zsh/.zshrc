@@ -13,7 +13,6 @@ setopt hist_reduce_blanks
 # PATH
 typeset -U path
 path=(
-  $HOME/.opencode/bin
   $HOME/.local/bin
   $path
   $HOME/go/bin
