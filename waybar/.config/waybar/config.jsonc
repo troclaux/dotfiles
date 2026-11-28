@@ -57,9 +57,13 @@
         }
     },
     "sway/mode": {
+        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 1%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-",
         "format": "<span style=\"italic\">{}</span>"
     },
     "sway/scratchpad": {
+        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 1%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-",
         "format": "{icon} {count}",
         "show-empty": false,
         "format-icons": ["", ""],
@@ -104,6 +108,8 @@
         "spacing": 10
     },
     "clock#date": {
+        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 1%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-",
         "interval": 20,
         "format": "{:%e %b %Y}",
         "tooltip": false,
@@ -111,6 +117,8 @@
         //"tooltip-format": "{:%e %B %Y}"
     },
     "clock": {
+        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 1%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-",
         // "timezone": "America/New_York",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
         // "format-alt": "{:%Y %b %d}"
@@ -125,6 +133,8 @@
         "format": "{}% "
     },
     "temperature": {
+        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 1%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-",
         // "thermal-zone": 2,
         // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
         "critical-threshold": 80,
@@ -133,11 +143,15 @@
         "format-icons": ["", "", ""]
     },
     "backlight": {
+        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 1%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-",
         // "device": "acpi_video1",
         "format": "{percent}% {icon}",
         "format-icons": ["🌑", "🌘", "🌗", "🌖", "🌕"]
     },
     "battery": {
+        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 1%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-",
         "states": {
             // "good": 95,
             "warning": 30,
@@ -167,6 +181,8 @@
         }
     },
     "network": {
+        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 1%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-",
         // "interface": "wlp2*", // (Optional) To force the use of this interface
         "format-wifi": "{essid} {signalStrength}% ",
         "format-ethernet": "{ipaddr}/{cidr} ",
@@ -177,6 +193,8 @@
         // "format-alt": "{ifname}: {ipaddr}/{cidr}",
     },
     "sway/window": {
+        // fill the empty middle of the bar, so scrolling there changes the volume too
+        "expand": true,
         "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 1%+",
         "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-"
     },
@@ -212,6 +230,8 @@
         // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
     },
     "custom/power": {
+        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 1%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-",
         "format" : "⏻",
         "tooltip": false,
         "menu": "on-click",
