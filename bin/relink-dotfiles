@@ -1,0 +1,88 @@
+#!/bin/bash
+#
+# Repairs the links to this repo: the Stow packages (zsh, tmux, gitconfig, nvim,
+# sway, ...) and the bin/ scripts in /usr/local/bin. Run it when a link broke, got
+# deleted, or a program replaced it with a real file.
+#
+# Relinks each package whose program is installed. A real file or folder in the
+# way is backed up with a timestamp suffix; links are removed and made again.
+# Also removes dangling links into the repo, like ones left by a deleted package.
+#
+# Usage: relink-dotfiles
+
+set -euo pipefail
+
+DOTFILES_DIR="$(dirname "$(dirname "$(readlink -f "$0")")")"
+BACKUP_SUFFIX=".bak.$(date +%Y%m%d%H%M%S)"
+
+# Top-level folders that aren't Stow packages
+NOT_PACKAGES=" bin scripts prompts tutorials "
+# Linked file by file, because their programs write other files to the same folder
+NO_FOLDING=" gtk mise opencode "
+
+# The program a package configures, when it isn't the package's name
+program_of() {
+	case "$1" in
+	gitconfig) echo git ;;
+	gtk) echo "" ;; # always linked, like setup_workstation.sh does
+	*) echo "$1" ;;
+	esac
+}
+
+# Where each link of a package goes: every file for no-folding packages, else
+# the package's top-level entries (the children of .config)
+targets_of() {
+	local pkg="$1"
+	if [[ $NO_FOLDING == *" $pkg "* ]]; then
+		(cd "$DOTFILES_DIR/$pkg" && find . -type f -printf '%P\n')
+	else
+		(cd "$DOTFILES_DIR/$pkg" && find . -mindepth 1 -maxdepth 1 ! -name .config -printf '%P\n')
+		if [ -d "$DOTFILES_DIR/$pkg/.config" ]; then
+			(cd "$DOTFILES_DIR/$pkg" && find .config -mindepth 1 -maxdepth 1 -printf '%p\n')
+		fi
+	fi
+}
+
+# without an existing ~/.config, stow would symlink the whole directory
+mkdir -p "$HOME/.config"
+
+for dir in "$DOTFILES_DIR"/*/; do
+	pkg="$(basename "$dir")"
+	if [[ $NOT_PACKAGES == *" $pkg "* ]]; then continue; fi
+	program="$(program_of "$pkg")"
+	if [ -n "$program" ] && ! command -v "$program" >/dev/null 2>&1; then
+		echo "Skipping $pkg: $program isn't installed"
+		continue
+	fi
+
+	while read -r target; do
+		path="$HOME/$target"
+		if [ -L "$path" ]; then
+			rm "$path"
+		elif [ -e "$path" ]; then
+			echo "Backing up $path -> $path$BACKUP_SUFFIX"
+			mv "$path" "$path$BACKUP_SUFFIX"
+		fi
+		mkdir -p "$(dirname "$path")"
+	done < <(targets_of "$pkg")
+
+	if [[ $NO_FOLDING == *" $pkg "* ]]; then
+		stow --dir="$DOTFILES_DIR" --target="$HOME" --no-folding "$pkg"
+	else
+		stow --dir="$DOTFILES_DIR" --target="$HOME" "$pkg"
+	fi
+	echo "Linked $pkg"
+done
+
+# Dangling links into the repo (from a deleted package or script)
+while read -r link; do
+	if [[ "$(realpath -m "$link")" == "$DOTFILES_DIR"/* ]]; then
+		echo "Removing dangling link $link"
+		if [ -w "$(dirname "$link")" ]; then rm "$link"; else sudo rm "$link"; fi
+	fi
+done < <(find "$HOME" "$HOME/.config" /usr/local/bin -maxdepth 2 -path "$DOTFILES_DIR" -prune -o -xtype l -print 2>/dev/null)
+
+echo "Linking the bin/ scripts into /usr/local/bin"
+for script in "$DOTFILES_DIR"/bin/*; do
+	sudo ln -sfn "$script" "/usr/local/bin/$(basename "$script")"
+done

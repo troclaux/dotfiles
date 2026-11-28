@@ -68,6 +68,8 @@ Each top-level config folder is a [GNU Stow](https://www.gnu.org/software/stow/)
 
 To link a package by hand, run `stow <package>` from this directory.
 
+If a link breaks, gets deleted, or a program replaces it with a real file, run `relink-dotfiles` (or `~/dotfiles/bin/relink-dotfiles` if its own link is gone). It relinks every package whose program is installed, backs up real files in the way with a timestamp suffix, removes dangling links into the repo, and links the `bin/` scripts into `/usr/local/bin` again.
+
 See [`tutorials/sway.md`](tutorials/sway.md), [`tutorials/neovim.md`](tutorials/neovim.md) and [`tutorials/tmux.md`](tutorials/tmux.md) for the sway, Neovim and tmux keybindings and commands.
 
 The Warsaw security module that Brazilian banks require isn't installed by the setup script. See [`tutorials/warsaw_setup.md`](tutorials/warsaw_setup.md) to install it.
