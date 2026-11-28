@@ -329,6 +329,8 @@ exec "dunst"
 # Clipboard history (Alt+v)
 exec "wl-paste --watch cliphist store"
 exec "swayosd-server"
+# Controller guide button + D-pad up/down changes the volume
+exec ~/dotfiles/bin/controller_volume.py
 exec "blueman-applet"
 exec "playerctld daemon"
 exec "nm-applet --indicator"

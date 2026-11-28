@@ -295,10 +295,11 @@ if $WITH_SWAY; then
 	install_pkgs sway swaylock swayidle swaybg waybar fuzzel wdisplays wlr-randr \
 		pavucontrol playerctl dunst wtype blueman network-manager-applet cliphist \
 		grim slurp wireplumber gnome-keyring xdg-desktop-portal-wlr xdg-desktop-portal-gtk jq
-	# lxpolkit: password prompt for apps that need admin rights
+	# lxpolkit: password prompt for apps that need admin rights;
+	# python3-evdev: bin/controller_volume.py reads the controllers with it
 	case "$PKG_MGR" in
 	apt)
-		install_pkgs grimshot xwayland lxpolkit swayosd fonts-font-awesome
+		install_pkgs grimshot xwayland lxpolkit swayosd fonts-font-awesome python3-evdev
 		# gamescope (Steam couch mode, Super+g) is in Ubuntu but not in Debian
 		# madison only lists installable versions (show also succeeds for a referenced-only package)
 		if [ -n "$(apt-cache madison gamescope)" ]; then
@@ -312,11 +313,11 @@ if $WITH_SWAY; then
 			"https://copr.fedorainfracloud.org/coprs/erikreider/swayosd/repo/fedora-$fedora_version/erikreider-swayosd-fedora-$fedora_version.repo"
 		# sway-systemd: passes the session's environment to the portals (screen sharing)
 		install_pkgs grimshot xorg-x11-server-Xwayland lxpolkit swayosd sway-systemd \
-			fontawesome-fonts-all wshowkeys gamescope
+			fontawesome-fonts-all wshowkeys gamescope python3-evdev
 		;;
 	pacman)
 		# lxsession provides lxpolkit; wshowkeys is only in the AUR
-		install_pkgs sway-contrib xorg-xwayland lxsession swayosd ttf-font-awesome gamescope
+		install_pkgs sway-contrib xorg-xwayland lxsession swayosd ttf-font-awesome gamescope python-evdev
 		;;
 	esac
 

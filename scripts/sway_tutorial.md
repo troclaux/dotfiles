@@ -90,6 +90,7 @@ Each key opens the app, or focuses it if it's already running.
 | Keys | Action |
 | --- | --- |
 | Volume keys, or `Super+x` / `Super+z` / `Super+m` | Volume up / down / mute (with an on-screen popup) |
+| Controller guide button (Steam/PS/Xbox) + D-pad up / down | Volume up / down |
 | Mic mute key | Mute microphone |
 | `AltGr+x` / `AltGr+z` | Microphone volume up / down |
 | Media keys, or `AltGr+j` / `AltGr+k` / `AltGr+l` | Previous / play-pause / next |
