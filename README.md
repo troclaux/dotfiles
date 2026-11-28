@@ -67,7 +67,7 @@ Each top-level config folder is a [GNU Stow](https://www.gnu.org/software/stow/)
 
 To link a package by hand, run `stow <package>` from this directory.
 
-See [`tutorials/sway.md`](tutorials/sway.md) and [`tutorials/neovim.md`](tutorials/neovim.md) for the sway and Neovim keybindings and commands.
+See [`tutorials/sway.md`](tutorials/sway.md), [`tutorials/neovim.md`](tutorials/neovim.md) and [`tutorials/tmux.md`](tutorials/tmux.md) for the sway, Neovim and tmux keybindings and commands.
 
 The Warsaw security module that Brazilian banks require isn't installed by the setup script. See [`tutorials/warsaw_setup.md`](tutorials/warsaw_setup.md) to install it.
 

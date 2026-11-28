@@ -22,3 +22,4 @@ Check the sway config with `sway -C -c sway/.config/sway/config`.
 
 - `tutorials/sway.md`: sway keybindings and commands. Update it when a sway keybinding changes.
 - `tutorials/neovim.md`: Neovim keybindings and commands. Update it when a Neovim keybinding or plugin changes.
+- `tutorials/tmux.md`: tmux keybindings and commands. Update it when a tmux keybinding or a `bin/tmux-*` script changes.
