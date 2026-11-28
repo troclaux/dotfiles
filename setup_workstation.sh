@@ -269,10 +269,11 @@ if $WITH_SWAY; then
 	# manager is installed or enabled and the default session isn't changed.
 	log "Setting up sway"
 	# portals: screen sharing and file pickers; gnome-keyring: saved passwords;
-	# wireplumber: wpctl; grim and slurp: grimshot's capture and area selection
+	# wireplumber: wpctl; grim and slurp: grimshot's capture and area selection;
+	# jq: bin/sway_best_modes.sh and bin/couch_mode.sh read monitor modes with it
 	install_pkgs sway swaylock swayidle swaybg waybar fuzzel wdisplays wlr-randr \
 		pavucontrol playerctl dunst wtype blueman network-manager-applet cliphist \
-		grim slurp wireplumber gnome-keyring xdg-desktop-portal-wlr xdg-desktop-portal-gtk
+		grim slurp wireplumber gnome-keyring xdg-desktop-portal-wlr xdg-desktop-portal-gtk jq
 	# lxpolkit: password prompt for apps that need admin rights
 	case "$PKG_MGR" in
 	apt)

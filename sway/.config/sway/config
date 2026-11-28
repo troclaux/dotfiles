@@ -47,8 +47,9 @@ set $menu exec fuzzel
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
 
-# Desktop monitor (RX 9070): sway defaults to 60Hz, force 144Hz and enable FreeSync
-output DP-3 mode 1920x1080@144.001Hz adaptive_sync on
+# Any monitor: highest resolution and refresh rate, with FreeSync (sway defaults to the
+# monitor's preferred mode, often 60Hz). Also handles monitors plugged in later
+exec_always ~/dotfiles/bin/sway_best_modes.sh
 # Laptop screen stays on the left; other monitors without a position are placed to the right automatically
 output eDP-1 position 0,0
 #
@@ -272,8 +273,9 @@ no_focus [class="steam" title="^notificationtoasts"]
 # Don't blank the screen while any window is fullscreen (games, videos)
 for_window [all] inhibit_idle fullscreen
 
-# Couch mode: Steam's controller UI in fullscreen gamescope
-bindsym $mod+g exec "gamescope -f -e -- steam -gamepadui"
+# Couch mode: Steam's controller UI in fullscreen gamescope, at the focused monitor's
+# resolution and refresh rate
+bindsym $mod+g exec ~/dotfiles/bin/couch_mode.sh
 
 # Disable XF86PowerOff key and assign it to suspend machine
 exec systemd-inhibit --what=handle-power-key sleep infinity

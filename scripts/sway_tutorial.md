@@ -68,7 +68,7 @@ Apps open on fixed workspaces: kitty on 1, browsers on 2, Steam on 3, Telegram o
 | `Super+Alt+Shift+h/l` or `←/→` | Move the window to that monitor (focus follows) |
 | `Super+Ctrl+Shift+arrows` | Move the whole workspace to another monitor |
 
-Workspace 2 goes to a second monitor when one is connected. A new monitor is placed to the right automatically.
+Every monitor, including one plugged in later, is set to its highest resolution and the highest refresh rate at that resolution, with FreeSync on when the monitor supports it (`bin/sway_best_modes.sh`). Workspace 2 goes to a second monitor when one is connected. A new monitor is placed to the right automatically.
 
 ### Apps
 
@@ -83,7 +83,7 @@ Each key opens the app, or focuses it if it's already running.
 | `Alt+k` | Evince |
 | `Alt+o` | Okular |
 | `Alt+r` | Rhythmbox |
-| `Super+g` | Steam couch mode in gamescope (quit Steam first) |
+| `Super+g` | Steam couch mode in gamescope, at the focused monitor's resolution and refresh rate (quit Steam first) |
 
 ### Media, notifications and clipboard
 
