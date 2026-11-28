@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Dotfiles for Fedora, Ubuntu/Debian and Arch. Each top-level folder is a GNU Stow package; `setup_workstation.sh` sets up a new machine and `test_setup.sh` tests it in a container.
+Dotfiles for Fedora, Ubuntu/Debian and Arch. Each top-level folder is a GNU Stow package, except `bin`, `scripts`, `prompts` and `tutorials`; `setup_workstation.sh` sets up a new machine and `test_setup.sh` tests it in a container.
 
 ## Keep the setup script in sync with the configs
 
@@ -20,4 +20,5 @@ Check the sway config with `sway -C -c sway/.config/sway/config`.
 
 ## Docs
 
-- `scripts/sway_tutorial.md`: sway keybindings and commands. Update it when a sway keybinding changes.
+- `tutorials/sway.md`: sway keybindings and commands. Update it when a sway keybinding changes.
+- `tutorials/neovim.md`: Neovim keybindings and commands. Update it when a Neovim keybinding or plugin changes.

@@ -67,9 +67,9 @@ Each top-level config folder is a [GNU Stow](https://www.gnu.org/software/stow/)
 
 To link a package by hand, run `stow <package>` from this directory.
 
-See [`scripts/sway_tutorial.md`](scripts/sway_tutorial.md) for the sway keybindings and commands.
+See [`tutorials/sway.md`](tutorials/sway.md) and [`tutorials/neovim.md`](tutorials/neovim.md) for the sway and Neovim keybindings and commands.
 
-The Warsaw security module that Brazilian banks require isn't installed by the setup script. See [`scripts/warsaw_setup.md`](scripts/warsaw_setup.md) to install it.
+The Warsaw security module that Brazilian banks require isn't installed by the setup script. See [`tutorials/warsaw_setup.md`](tutorials/warsaw_setup.md) to install it.
 
 Secrets don't belong in this public repository. Keep them in `~/.env.zsh`, which `.zshrc` sources and which isn't tracked.
 
