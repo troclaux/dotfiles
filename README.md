@@ -27,7 +27,7 @@ The base setup installs common CLI packages (including fd, zoxide and delta, whi
 | Option | Adds |
 | --- | --- |
 | `--kitty` | kitty and its config |
-| `--sway` | sway, waybar, wofi, fuzzel and other desktop tools, with their configs |
+| `--sway` | sway, waybar, fuzzel, swayosd, cliphist and other desktop tools, with their configs. Sway is added as a session on the login screen; the default session isn't changed. On Fedora, swayosd comes from its author's COPR repo |
 | `--extras` | optional CLI tools: go, bat, htop, btop, tldr, gh, ffmpeg, yt-dlp, rsync, rclone and more |
 | `--flatpaks` | Flatpak and Flathub, and desktop apps: Brave, Chrome, Discord, Telegram, Bitwarden, VLC, OBS, GIMP, Postman, Gear Lever and more |
 | `--dev` | VS Code, Docker Engine and rustup. Log out and back in to use Docker without `sudo`. On Arch, VS Code is the open-source build, since Microsoft's is only in the AUR |
@@ -57,12 +57,14 @@ Each top-level config folder is a [GNU Stow](https://www.gnu.org/software/stow/)
 | Package | Linked to |
 | --- | --- |
 | `zsh`, `tmux`, `gitconfig` | `~/.zshrc`, `~/.tmux.conf`, `~/.gitconfig` |
-| `nvim`, `kitty`, `sway`, `waybar`, `fuzzel`, `wofi`, `kanshi` | `~/.config/<package>` |
+| `nvim`, `kitty`, `sway`, `waybar`, `fuzzel`, `kanshi` | `~/.config/<package>` |
 | `gtk` | `~/.config/gtk-3.0/gtk.css` (use `stow --no-folding gtk`) |
 | `opencode` | `~/.config/opencode/opencode.jsonc` (use `stow --no-folding opencode`) |
 | `mise` | `~/.config/mise/config.toml` (use `stow --no-folding mise`) |
 
 To link a package by hand, run `stow <package>` from this directory.
+
+See [`scripts/sway_tutorial.md`](scripts/sway_tutorial.md) for the sway keybindings and commands.
 
 The Warsaw security module that Brazilian banks require isn't installed by the setup script. See [`scripts/warsaw_setup.md`](scripts/warsaw_setup.md) to install it.
 

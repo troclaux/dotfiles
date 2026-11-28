@@ -5,7 +5,7 @@ choices="0) [❌][❌]
 2) [✅][✅]
 3) [❌][✅]"
 
-choice=$(echo -e "$choices" | wofi -i --matching=fuzzy --show dmenu -p "Select display configuration")
+choice=$(echo -e "$choices" | fuzzel --dmenu -p "Select display configuration: ")
 
 case "$choice" in
 "0) [❌][❌]")

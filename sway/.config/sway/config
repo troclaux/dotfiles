@@ -21,6 +21,11 @@ set $display1_position 0,0
 set $display2 HDMI-A-1
 set $display2_position 1366,0
 
+# Multi-monitor: workspaces go to the first connected output in each list
+# (desktop main monitor, laptop screen / any other connector)
+set $primary DP-3 eDP-1
+set $secondary HDMI-A-1 HDMI-A-2 DP-1 DP-2 DP-4 DP-5
+
 input "type:keyboard" {
     xkb_layout br
     # xkb_options caps:swapescape
@@ -42,6 +47,11 @@ set $menu exec fuzzel
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
+
+# Desktop monitor (RX 9070): sway defaults to 60Hz, force 144Hz and enable FreeSync
+output DP-3 mode 1920x1080@144.001Hz adaptive_sync on
+# Laptop screen stays on the left; other monitors without a position are placed to the right automatically
+output eDP-1 position 0,0
 #
 # Example configuration:
 #
@@ -104,7 +114,7 @@ exec swayidle -w \
 
     # Exit sway (logs you out of your Wayland session)
     # bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
-    bindsym $mod+Shift+e exec swaymsg exit
+    bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway?' -B 'Yes' 'swaymsg exit'
 #
 # Moving around:
 #
@@ -247,9 +257,24 @@ workspace_layout tabbed
 
 # Define exceptions for stacking layout
 # swaymsg -t get_tree | less
-for_window [app_id="com.github.hluk.copyq"] floating enable
 for_window [app_id="it.mijorus.smile"] floating enable
 for_window [app_id="org.gnome.Calculator"] floating enable
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="dialog"] floating enable
+for_window [app_id="pavucontrol"] floating enable
+for_window [app_id="blueman-manager"] floating enable
+for_window [app_id="nm-connection-editor"] floating enable
+for_window [class="steam" title="^(Friends List|Steam Settings)$"] floating enable
+
+# Steam: keep notification toasts from stealing focus from games (controller stops responding)
+for_window [class="steam" title="^notificationtoasts"] floating enable
+no_focus [class="steam" title="^notificationtoasts"]
+
+# Don't blank the screen while any window is fullscreen (games, videos)
+for_window [all] inhibit_idle fullscreen
+
+# Couch mode: Steam's controller UI in fullscreen gamescope
+bindsym $mod+g exec "gamescope -f -e -- steam -gamepadui"
 
 # Disable XF86PowerOff key and assign it to suspend machine
 exec systemd-inhibit --what=handle-power-key sleep infinity
@@ -257,19 +282,37 @@ bindsym --locked XF86PowerOff exec "sh -c 'swaylock -f -e -l -c 00ffff & systemc
 bindsym --locked $altgr+F1 exec "sh -c 'swaylock -f -e -l -c 00ffff & systemctl suspend'"
 bindsym --locked $mod+XF86PowerOff exec poweroff
 bindsym --locked $alt+XF86PowerOff exec reboot
+# Lock without suspending
+bindsym Ctrl+$alt+l exec swaylock -f -c 000000
 
 # Workspace management
-workspace 1 output $display1
-workspace 2 output $display2
-workspace 3 output $display1
-workspace 4 output $display1
-workspace 5 output $display1
-workspace 7 output $display1
+workspace 1 output $primary
+workspace 2 output $secondary $primary
+workspace 3 output $primary
+workspace 4 output $primary
+workspace 5 output $primary
+workspace 7 output $primary
+
+# Focus another monitor / move the focused window to it (and follow)
+bindsym $mod+$alt+$left focus output left
+bindsym $mod+$alt+$right focus output right
+bindsym $mod+$alt+Left focus output left
+bindsym $mod+$alt+Right focus output right
+bindsym $mod+$alt+Shift+$left move container to output left, focus output left
+bindsym $mod+$alt+Shift+$right move container to output right, focus output right
+bindsym $mod+$alt+Shift+Left move container to output left, focus output left
+bindsym $mod+$alt+Shift+Right move container to output right, focus output right
 
 bindsym $mod+Control+Shift+Right move workspace to output right
 bindsym $mod+Control+Shift+Left move workspace to output left
 bindsym $mod+Control+Shift+Down move workspace to output down
 bindsym $mod+Control+Shift+Up move workspace to output up
+
+# Previous / next workspace
+bindsym $mod+Control+$left workspace prev
+bindsym $mod+Control+$right workspace next
+bindsym $mod+Control+Left workspace prev
+bindsym $mod+Control+Right workspace next
 
 # Switch display configuration
 bindsym --locked $altgr+5 exec swaymsg "output eDP-1 power on"
@@ -282,13 +325,14 @@ bindsym $mod+p exec ~/dotfiles/bin/change_display_configuration.sh
 # Execute command at startup
 exec swaymsg "workspace 1; exec $term; exec 'sleep 1 && swaymsg [app_id="^kitty$"] mark mark1'"
 exec "dunst"
-exec "copyq"
+# Clipboard history (Alt+v)
+exec "wl-paste --watch cliphist store"
+exec "swayosd-server"
 exec "blueman-applet"
 exec "playerctld daemon"
 exec "nm-applet --indicator"
-
-# Execute command every time Sway configuration is reloaded
-exec_always "wlr-randr --output $display1 --pos $display1_position --on --output $display2 --pos $display2_position --on"
+# Polkit agent: shows the password dialog when apps ask for admin rights (GNOME provided this)
+exec "lxpolkit"
 
 # Assign default workspace for applications
 # Use command below to get class or app id
@@ -343,29 +387,36 @@ mode "Caps_Num_Lock" {
 }
 
 # Volume control
-bindsym --locked XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
-bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
-bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
-bindsym --locked F9 exec pactl set-sink-mute @DEFAULT_SINK@ toggle
-bindsym --locked F11 exec pactl set-sink-volume @DEFAULT_SINK@ +5%
-bindsym --locked F10 exec pactl set-sink-volume @DEFAULT_SINK@ -5%
-bindsym --locked $mod+m exec pactl set-sink-mute @DEFAULT_SINK@ toggle
-bindsym --locked $mod+x exec pactl set-sink-volume @DEFAULT_SINK@ +5%
-bindsym --locked $mod+z exec pactl set-sink-volume @DEFAULT_SINK@ -5%
-bindsym $altgr+x exec pactl set-source-volume @DEFAULT_SOURCE@ +5%
-bindsym $altgr+z exec pactl set-source-volume @DEFAULT_SOURCE@ -5%
+# swayosd-client changes the volume/brightness and shows an on-screen popup
+bindsym --locked XF86AudioMute exec swayosd-client --output-volume mute-toggle
+bindsym --locked XF86AudioRaiseVolume exec swayosd-client --output-volume raise --max-volume 100
+bindsym --locked XF86AudioLowerVolume exec swayosd-client --output-volume lower
+bindsym --locked XF86AudioMicMute exec swayosd-client --input-volume mute-toggle
+bindsym --locked $mod+m exec swayosd-client --output-volume mute-toggle
+bindsym --locked $mod+x exec swayosd-client --output-volume raise --max-volume 100
+bindsym --locked $mod+z exec swayosd-client --output-volume lower
+bindsym $altgr+x exec swayosd-client --input-volume raise
+bindsym $altgr+z exec swayosd-client --input-volume lower
 
 # Control audio playback with alt gr key shortcuts
 bindsym $altgr+j exec playerctl previous
 bindsym $altgr+k exec playerctl play-pause
 bindsym $altgr+l exec playerctl next
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioPrev exec playerctl previous
+bindsym --locked XF86AudioNext exec playerctl next
+
+# Notifications
+bindsym $mod+Shift+n exec dunstctl close
+bindsym $mod+Control+n exec dunstctl history-pop
 
 # Control brightness with Fn+F3 and Fn+F4
-bindsym XF86MonBrightnessUp exec light -A 5
-bindsym XF86MonBrightnessDown exec light -U 5
+bindsym XF86MonBrightnessUp exec swayosd-client --brightness raise
+bindsym XF86MonBrightnessDown exec swayosd-client --brightness lower
 
 # Screenshot shortcuts
 bindsym Print exec grimshot --notify copy area
+bindsym Shift+Print exec grimshot --notify savecopy output ~/Pictures/screenshot_$(date +%F_%H-%M-%S).png
 bindsym $mod+Print exec grimshot --notify savecopy area ~/Pictures/screenshot_$(date +%F_%H-%M-%S).png
 bindsym $alt+Print exec bash -c 'grimshot savecopy area ~/Pictures/screenshot_$(date +%F_%H-%M-%S).png && xdg-open $(ls -t ~/Pictures/screenshot_*.png | head -n1)'
 bindsym $altgr+Print exec grimshot --notify savecopy active ~/Pictures/screenshot_$(date +%F_%H-%M-%S).png
@@ -377,7 +428,7 @@ bindsym $mod+Tab exec ~/dotfiles/bin/focus_window.sh
 bindsym $altgr+v exec ~/dotfiles/scripts/fuzzy_paste.sh
 # bindsym $altgr+d exec wofi --show drun --allow-images -i --matching=fuzzy
 
-bindsym $alt+v exec copyq menu
+bindsym $alt+v exec "cliphist list | fuzzel --dmenu -p 'Clipboard: ' | cliphist decode | wl-copy"
 bindsym $alt+Tab workspace back_and_forth
 bindsym $alt+period exec flatpak run it.mijorus.smile
 

@@ -229,26 +229,38 @@ fi
 # ---------------------------------------------------------------------------
 
 if $WITH_SWAY; then
+	# Sway becomes an extra session in the login screen's session menu. No display
+	# manager is installed or enabled and the default session isn't changed.
 	log "Setting up sway"
-	install_pkgs sway swaylock swayidle waybar wofi fuzzel wdisplays wlr-randr \
-		pavucontrol playerctl copyq dunst wtype blueman network-manager-applet
+	# portals: screen sharing and file pickers; gnome-keyring: saved passwords;
+	# wireplumber: wpctl; grim and slurp: grimshot's capture and area selection
+	install_pkgs sway swaylock swayidle swaybg waybar fuzzel wdisplays wlr-randr \
+		pavucontrol playerctl dunst wtype blueman network-manager-applet cliphist \
+		grim slurp wireplumber gnome-keyring xdg-desktop-portal-wlr xdg-desktop-portal-gtk
+	# lxpolkit: password prompt for apps that need admin rights
 	case "$PKG_MGR" in
 	apt)
-		install_pkgs light grimshot pulseaudio-utils fonts-font-awesome
+		install_pkgs grimshot xwayland lxpolkit swayosd fonts-font-awesome
 		;;
 	dnf)
-		install_pkgs light grimshot pulseaudio-utils fontawesome-fonts-all wshowkeys
+		# swayosd isn't in Fedora's repos, so use its author's COPR
+		fedora_version="$(rpm -E %fedora)"
+		sudo curl -fsSL -o /etc/yum.repos.d/_copr:copr.fedorainfracloud.org:erikreider:swayosd.repo \
+			"https://copr.fedorainfracloud.org/coprs/erikreider/swayosd/repo/fedora-$fedora_version/erikreider-swayosd-fedora-$fedora_version.repo"
+		# sway-systemd: passes the session's environment to the portals (screen sharing)
+		install_pkgs grimshot xorg-x11-server-Xwayland lxpolkit swayosd sway-systemd \
+			fontawesome-fonts-all wshowkeys
 		;;
 	pacman)
-		# light and wshowkeys are only in the AUR; libpulse provides pactl
-		install_pkgs brightnessctl sway-contrib libpulse ttf-font-awesome
+		# lxsession provides lxpolkit; wshowkeys is only in the AUR
+		install_pkgs sway-contrib xorg-xwayland lxsession swayosd ttf-font-awesome
 		;;
 	esac
 
-	for pkg in sway waybar fuzzel wofi kanshi; do
+	for pkg in sway waybar fuzzel kanshi; do
 		backup_if_present "$HOME/.config/$pkg"
 	done
-	(cd "$DOTFILES_DIR" && stow sway waybar fuzzel wofi kanshi)
+	(cd "$DOTFILES_DIR" && stow sway waybar fuzzel kanshi)
 fi
 
 # ---------------------------------------------------------------------------
