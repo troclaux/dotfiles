@@ -18,7 +18,6 @@
         // "idle_inhibitor",
         "pulseaudio",
         // "power-profiles-daemon",
-        "cpu",
         "memory",
         "temperature",
         "backlight",
@@ -122,10 +121,6 @@
         // "timezone": "America/New_York",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
         // "format-alt": "{:%Y %b %d}"
-    },
-    "cpu": {
-        "format": "{usage}% ",
-        "tooltip": false
     },
     "memory": {
         "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 1%+",

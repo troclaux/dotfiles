@@ -175,11 +175,6 @@ label:focus {
     background-color: #000000;
 }
 
-#cpu {
-    background-color: @background-alt;
-    color: #ffffff;
-}
-
 #memory {
     background-color: @background-alt;
 }
