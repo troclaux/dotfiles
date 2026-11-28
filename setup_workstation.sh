@@ -253,7 +253,8 @@ if $WITH_SWAY; then
 	apt)
 		install_pkgs grimshot xwayland lxpolkit swayosd fonts-font-awesome
 		# gamescope (Steam couch mode, Super+g) is in Ubuntu but not in Debian
-		if apt-cache show gamescope >/dev/null 2>&1; then
+		# madison only lists installable versions (show also succeeds for a referenced-only package)
+		if [ -n "$(apt-cache madison gamescope)" ]; then
 			install_pkgs gamescope
 		fi
 		;;
