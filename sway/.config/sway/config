@@ -275,9 +275,10 @@ no_focus [class="steam" title="^notificationtoasts"]
 # Don't blank the screen while any window is fullscreen (games, videos)
 for_window [all] inhibit_idle fullscreen
 
-# Couch mode: Steam's controller UI in fullscreen gamescope, at the focused monitor's
-# resolution and refresh rate
-bindsym $mod+g exec ~/dotfiles/bin/couch_mode.sh
+# Focus the running Steam game (Steam gives games the class steam_app_<id>, Proton ones too).
+# With no game running, start couch mode: Steam's controller UI in fullscreen gamescope,
+# at the focused monitor's resolution and refresh rate
+bindsym $mod+g exec --no-startup-id swaymsg [class="^steam_app_"] focus || exec ~/dotfiles/bin/couch_mode.sh
 
 # Take the power key and the lid from logind, so only the bindings here act on them
 exec systemd-inhibit --what=handle-power-key:handle-lid-switch sleep infinity

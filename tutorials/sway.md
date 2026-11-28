@@ -83,7 +83,7 @@ Each key opens the app, or focuses it if it's already running.
 | `Alt+k` | Evince |
 | `Alt+o` | Okular |
 | `Alt+r` | Rhythmbox |
-| `Super+g` | Steam couch mode in gamescope, at the focused monitor's resolution and refresh rate (quit Steam first) |
+| `Super+g` | Focus the running Steam game; with none running, Steam couch mode in gamescope, at the focused monitor's resolution and refresh rate (quit Steam first) |
 
 ### Media, notifications and clipboard
 
