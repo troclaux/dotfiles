@@ -245,7 +245,9 @@ backup_if_present "$HOME/.tmux.conf"
 
 log "Setting up gitconfig"
 backup_if_present "$HOME/.gitconfig"
-(cd "$DOTFILES_DIR" && stow gitconfig)
+backup_if_present "$HOME/.config/git/allowed_signers"
+# no folding: ~/.config/git also holds files that must stay out of the repo
+(cd "$DOTFILES_DIR" && stow --no-folding gitconfig)
 
 log "Setting up gtk.css"
 backup_if_present "$HOME/.config/gtk-3.0/gtk.css"

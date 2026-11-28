@@ -19,6 +19,9 @@
 	gpgsign = true
 [gpg]
 	format = ssh
+[gpg "ssh"]
+	# public keys that sign my commits, for git log --show-signature
+	allowedSignersFile = ~/.config/git/allowed_signers
 [help]
 	autocorrect = prompt
 [rerere]

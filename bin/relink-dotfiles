@@ -18,7 +18,7 @@ BACKUP_SUFFIX=".bak.$(date +%Y%m%d%H%M%S)"
 # Top-level folders that aren't Stow packages
 NOT_PACKAGES=" bin scripts prompts tutorials "
 # Linked file by file, because their programs write other files to the same folder
-NO_FOLDING=" gtk mise opencode "
+NO_FOLDING=" gitconfig gtk mise opencode "
 
 # The program a package configures, when it isn't the package's name
 program_of() {
