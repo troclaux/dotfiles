@@ -51,6 +51,17 @@ fi
 
 log() { printf '\n\033[1;32m==>\033[0m %s\n' "$1"; }
 
+# Ask for the sudo password once, then keep refreshing sudo's timestamp in the
+# background so long steps don't make it expire and ask again.
+sudo -v
+while true; do
+	sudo -n true
+	sleep 60
+	kill -0 "$$" 2>/dev/null || exit
+done 2>/dev/null &
+SUDO_KEEPALIVE_PID=$!
+trap 'kill "$SUDO_KEEPALIVE_PID" 2>/dev/null' EXIT
+
 if command -v apt-get >/dev/null 2>&1; then
 	PKG_MGR=apt
 elif command -v dnf >/dev/null 2>&1; then
@@ -241,6 +252,10 @@ if $WITH_SWAY; then
 	case "$PKG_MGR" in
 	apt)
 		install_pkgs grimshot xwayland lxpolkit swayosd fonts-font-awesome
+		# gamescope (Steam couch mode, Super+g) is in Ubuntu but not in Debian
+		if apt-cache show gamescope >/dev/null 2>&1; then
+			install_pkgs gamescope
+		fi
 		;;
 	dnf)
 		# swayosd isn't in Fedora's repos, so use its author's COPR
@@ -249,11 +264,11 @@ if $WITH_SWAY; then
 			"https://copr.fedorainfracloud.org/coprs/erikreider/swayosd/repo/fedora-$fedora_version/erikreider-swayosd-fedora-$fedora_version.repo"
 		# sway-systemd: passes the session's environment to the portals (screen sharing)
 		install_pkgs grimshot xorg-x11-server-Xwayland lxpolkit swayosd sway-systemd \
-			fontawesome-fonts-all wshowkeys
+			fontawesome-fonts-all wshowkeys gamescope
 		;;
 	pacman)
 		# lxsession provides lxpolkit; wshowkeys is only in the AUR
-		install_pkgs sway-contrib xorg-xwayland lxsession swayosd ttf-font-awesome
+		install_pkgs sway-contrib xorg-xwayland lxsession swayosd ttf-font-awesome gamescope
 		;;
 	esac
 

@@ -41,7 +41,6 @@ input "type:touchpad" {
 # Note: pass the final command to swaymsg so that the resulting window can be opened
 # on the original workspace that the command was run on.
 set $menu exec fuzzel
-# set $menu wofi --show drun
 
 ### Output configuration
 #
@@ -426,7 +425,6 @@ bindsym $mod+c exec ~/dotfiles/bin/finder.sh
 bindsym $mod+o exec ~/dotfiles/bin/open_pdf.sh
 bindsym $mod+Tab exec ~/dotfiles/bin/focus_window.sh
 bindsym $altgr+v exec ~/dotfiles/scripts/fuzzy_paste.sh
-# bindsym $altgr+d exec wofi --show drun --allow-images -i --matching=fuzzy
 
 bindsym $alt+v exec "cliphist list | fuzzel --dmenu -p 'Clipboard: ' | cliphist decode | wl-copy"
 bindsym $alt+Tab workspace back_and_forth
