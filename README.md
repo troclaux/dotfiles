@@ -17,6 +17,7 @@ Run the setup script. It's safe to re-run, and it backs up existing dotfiles ins
 
 ```bash
 ~/dotfiles/setup_workstation.sh --all          # everything: a complete new machine
+~/dotfiles/setup_workstation.sh -i             # asks which options to install
 ~/dotfiles/setup_workstation.sh                # base setup only
 ~/dotfiles/setup_workstation.sh --sway --kitty # base setup plus sway and kitty
 ~/dotfiles/setup_workstation.sh --nvim-only    # only Neovim and mise's tools (Node)
@@ -28,11 +29,13 @@ The base setup installs common CLI packages (including fd, zoxide and delta, whi
 | --- | --- |
 | `--kitty` | kitty and its config |
 | `--sway` | sway, waybar, fuzzel, swayosd, cliphist and other desktop tools, with their configs. Sway is added as a session on the login screen; the default session isn't changed. On Fedora, swayosd comes from its author's COPR repo |
+| `--steam` | Steam, which sway's couch mode (`Super+g`) runs. On Fedora it adds the RPM Fusion repos, on Debian and Ubuntu Valve's repo and 32-bit packages, and on Arch it turns on the multilib repo and installs the Vulkan driver for your GPU |
 | `--extras` | optional CLI tools: go, bat, htop, btop, tldr, gh, ffmpeg, yt-dlp, rsync, rclone and more |
 | `--flatpaks` | Flatpak and Flathub, and desktop apps: Brave, Chrome, Discord, Telegram, Bitwarden, VLC, OBS, GIMP, Postman, Gear Lever and more |
 | `--dev` | VS Code, Docker Engine and rustup. Log out and back in to use Docker without `sudo`. On Arch, VS Code is the open-source build, since Microsoft's is only in the AUR |
 | `--all` | all of the above |
 | `--nvim-only` | skips everything else and only installs Neovim and mise's tools (Mason needs npm). Can't be combined with other options |
+| `-i`, `--interactive` | asks yes or no for each option above (except `--nvim-only`), then installs the ones you picked. Can't be combined with other options |
 
 ## Testing the setup script
 

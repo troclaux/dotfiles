@@ -9,44 +9,65 @@
 # Safe to re-run. Existing dotfiles that would be overwritten are backed up
 # with a timestamp suffix instead of being deleted outright.
 #
-# Usage: ./setup_workstation.sh [--kitty] [--sway] [--extras] [--flatpaks] [--dev] [--all] | [--nvim-only]
-#   --kitty      install kitty and link its config
-#   --sway       install sway and its tools, and link their configs
-#   --extras     install optional CLI tools (go, bat, btop, gh, ffmpeg, ...)
-#   --flatpaks   install Flatpak, Flathub and desktop apps (browsers, Discord, GIMP, ...)
-#   --dev        install VS Code, Docker Engine and rustup
-#   --all        all of the above
-#   --nvim-only  only install Neovim and mise's tools (Mason needs npm)
+# Usage: ./setup_workstation.sh [--kitty] [--sway] [--steam] [--extras] [--flatpaks] [--dev] [--all] | [--nvim-only] | [-i]
+#   --kitty           install kitty and link its config
+#   --sway            install sway and its tools, and link their configs
+#   --steam           install Steam (adds RPM Fusion on Fedora, multilib on Arch)
+#   --extras          install optional CLI tools (go, bat, btop, gh, ffmpeg, ...)
+#   --flatpaks        install Flatpak, Flathub and desktop apps (browsers, Discord, GIMP, ...)
+#   --dev             install VS Code, Docker Engine and rustup
+#   --all             all of the above
+#   --nvim-only       only install Neovim and mise's tools (Mason needs npm)
+#   -i, --interactive ask which of the options above to install
 
 set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_SUFFIX=".bak.$(date +%Y%m%d%H%M%S)"
 
-usage() { sed -n '12,19s/^# \{0,1\}//p' "$0"; }
+usage() { sed -n '12,22s/^# \{0,1\}//p' "$0"; }
 
 WITH_KITTY=false
 WITH_SWAY=false
+WITH_STEAM=false
 WITH_EXTRAS=false
 WITH_FLATPAKS=false
 WITH_DEV=false
 NVIM_ONLY=false
+INTERACTIVE=false
 for arg in "$@"; do
 	case "$arg" in
 	--kitty) WITH_KITTY=true ;;
 	--sway) WITH_SWAY=true ;;
+	--steam) WITH_STEAM=true ;;
 	--extras) WITH_EXTRAS=true ;;
 	--flatpaks) WITH_FLATPAKS=true ;;
 	--dev) WITH_DEV=true ;;
-	--all) WITH_KITTY=true WITH_SWAY=true WITH_EXTRAS=true WITH_FLATPAKS=true WITH_DEV=true ;;
+	--all) WITH_KITTY=true WITH_SWAY=true WITH_STEAM=true WITH_EXTRAS=true WITH_FLATPAKS=true WITH_DEV=true ;;
 	--nvim-only) NVIM_ONLY=true ;;
+	-i | --interactive) INTERACTIVE=true ;;
 	-h | --help) usage && exit 0 ;;
 	*) echo "Unknown option: $arg" >&2 && usage >&2 && exit 1 ;;
 	esac
 done
-if $NVIM_ONLY && { $WITH_KITTY || $WITH_SWAY || $WITH_EXTRAS || $WITH_FLATPAKS || $WITH_DEV; }; then
-	echo "--nvim-only can't be combined with other options" >&2
+if { $NVIM_ONLY || $INTERACTIVE; } && [ $# -gt 1 ]; then
+	echo "--nvim-only and --interactive can't be combined with other options" >&2
 	exit 1
+fi
+
+if $INTERACTIVE; then
+	ask() {
+		local reply
+		read -r -p "$1 [y/N] " reply
+		[[ $reply == [Yy]* ]]
+	}
+	echo "The base setup (CLI tools, zsh, tmux, git, fonts, Node, Neovim) is always installed."
+	if ask "Install kitty?"; then WITH_KITTY=true; fi
+	if ask "Install sway and its desktop tools?"; then WITH_SWAY=true; fi
+	if ask "Install Steam?"; then WITH_STEAM=true; fi
+	if ask "Install extra CLI tools (go, bat, btop, gh, ffmpeg, ...)?"; then WITH_EXTRAS=true; fi
+	if ask "Install Flatpak apps (browsers, Discord, GIMP, ...)?"; then WITH_FLATPAKS=true; fi
+	if ask "Install dev tools (VS Code, Docker, rustup)?"; then WITH_DEV=true; fi
 fi
 
 log() { printf '\n\033[1;32m==>\033[0m %s\n' "$1"; }
@@ -54,7 +75,7 @@ log() { printf '\n\033[1;32m==>\033[0m %s\n' "$1"; }
 # Progress: each section calls step, which prints a bar like
 # [########------------] 3/8 Setting up zsh (1m05s elapsed)
 TOTAL_STEPS=6 # base packages, zsh, configs, font, helper scripts, Node and Neovim
-for enabled in $WITH_KITTY $WITH_SWAY $WITH_EXTRAS $WITH_FLATPAKS $WITH_DEV; do
+for enabled in $WITH_KITTY $WITH_SWAY $WITH_STEAM $WITH_EXTRAS $WITH_FLATPAKS $WITH_DEV; do
 	if $enabled; then TOTAL_STEPS=$((TOTAL_STEPS + 1)); fi
 done
 if $NVIM_ONLY; then TOTAL_STEPS=2; fi
@@ -303,6 +324,56 @@ if $WITH_SWAY; then
 		backup_if_present "$HOME/.config/$pkg"
 	done
 	(cd "$DOTFILES_DIR" && stow sway waybar fuzzel kanshi)
+fi
+
+# ---------------------------------------------------------------------------
+# Optional: Steam (sway's couch mode, Super+g, runs it)
+# ---------------------------------------------------------------------------
+
+if $WITH_STEAM; then
+	step "Steam"
+	log "Setting up Steam"
+	case "$PKG_MGR" in
+	apt)
+		# Valve's package works on Debian and Ubuntu; Steam needs 32-bit libraries
+		sudo dpkg --add-architecture i386
+		if ! dpkg -s steam-launcher >/dev/null 2>&1; then
+			tmp="$(mktemp -d)"
+			curl -fsSLo "$tmp/steam.deb" https://cdn.fastly.steamstatic.com/client/installer/steam.deb
+			sudo apt-get update
+			install_pkgs "$tmp/steam.deb"
+			rm -rf "$tmp"
+		fi
+		# the 32-bit libraries come from Valve's repo, which steam.deb adds
+		sudo apt-get update
+		install_pkgs steam-libs-amd64 steam-libs-i386
+		;;
+	dnf)
+		# Steam is in RPM Fusion's nonfree repo
+		fedora_version="$(rpm -E %fedora)"
+		install_pkgs \
+			"https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$fedora_version.noarch.rpm" \
+			"https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$fedora_version.noarch.rpm"
+		install_pkgs steam
+		# Steam's 32-bit libraries can upgrade libzstd past the zstd tool, which then
+		# refuses to run and breaks tar
+		sudo dnf upgrade -y zstd
+		;;
+	pacman)
+		# Steam is in the multilib repo, which is off by default
+		if ! grep -q '^\[multilib\]' /etc/pacman.conf; then
+			printf '\n[multilib]\nInclude = /etc/pacman.d/mirrorlist\n' | sudo tee -a /etc/pacman.conf >/dev/null
+			sudo pacman -Syu --noconfirm
+		fi
+		# pick the Vulkan driver, or --noconfirm would take the first provider
+		if grep -qs 0x10de /sys/class/drm/card*/device/vendor; then
+			install_pkgs nvidia-utils lib32-nvidia-utils
+		else
+			install_pkgs vulkan-radeon lib32-vulkan-radeon vulkan-intel lib32-vulkan-intel
+		fi
+		install_pkgs ttf-liberation steam
+		;;
+	esac
 fi
 
 # ---------------------------------------------------------------------------
