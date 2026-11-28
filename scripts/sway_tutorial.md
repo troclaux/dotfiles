@@ -112,7 +112,8 @@ Each key opens the app, or focuses it if it's already running.
 | Keys | Action |
 | --- | --- |
 | `Ctrl+Alt+l` | Lock |
-| `AltGr+F1` / power key | Lock and suspend |
+| `Ctrl+Alt+s` / power key | Lock and suspend |
+| Closing the lid | Suspend (it locks first) |
 
 ## Terminal commands
 

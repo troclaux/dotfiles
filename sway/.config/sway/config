@@ -64,9 +64,11 @@ output eDP-1 position 0,0
 #
 exec swayidle -w \
     before-sleep 'swaymsg "output * dpms on"; playerctl pause; swaylock -f -c 000000' \
-    after-resume "sleep 1; swaymsg output '*' dpms on; swaymsg output $display1 enable; swaymsg output $display1 power on" \
-    lid:toggle 'test `cat /proc/acpi/button/lid/LID0/state | cut -d ":" -f 2 | tr -d " "` = "closed" && systemctl suspend' \
-    lid:on "swaymsg output '*' dpms on; swaymsg output $display1 enable; swaymsg output $display1 power on"
+    after-resume "sleep 1; swaymsg output '*' dpms on; swaymsg output $display1 enable; swaymsg output $display1 power on"
+
+# Suspend when the lid closes (lid:on means closed). Lid events from logind are
+# inhibited below, so it doesn't suspend a second time.
+bindswitch --reload --locked lid:on exec systemctl suspend
 #
 # This will lock your screen before your computer goes to sleep.
 
@@ -277,10 +279,10 @@ for_window [all] inhibit_idle fullscreen
 # resolution and refresh rate
 bindsym $mod+g exec ~/dotfiles/bin/couch_mode.sh
 
-# Disable XF86PowerOff key and assign it to suspend machine
-exec systemd-inhibit --what=handle-power-key sleep infinity
+# Take the power key and the lid from logind, so only the bindings here act on them
+exec systemd-inhibit --what=handle-power-key:handle-lid-switch sleep infinity
 bindsym --locked XF86PowerOff exec "sh -c 'swaylock -f -e -l -c 00ffff & systemctl suspend'"
-bindsym --locked $altgr+F1 exec "sh -c 'swaylock -f -e -l -c 00ffff & systemctl suspend'"
+bindsym --locked Ctrl+$alt+s exec "sh -c 'swaylock -f -e -l -c 00ffff & systemctl suspend'"
 bindsym --locked $mod+XF86PowerOff exec poweroff
 bindsym --locked $alt+XF86PowerOff exec reboot
 # Lock without suspending
