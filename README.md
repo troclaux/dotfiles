@@ -23,14 +23,14 @@ Run the setup script. It's safe to re-run, and it backs up existing dotfiles ins
 ~/dotfiles/setup_workstation.sh --nvim-only    # only Neovim and mise's tools (Node)
 ```
 
-The base setup installs common CLI packages (including fd, zoxide and delta, which `.zshrc`, `.gitconfig` and the `bin/` scripts use), links the zsh, tmux, gitconfig and gtk configs, installs Oh My Zsh (with the zsh-autosuggestions and zsh-syntax-highlighting plugins) and the JetBrainsMono Nerd Font, symlinks the `bin/` scripts into `/usr/local/bin`, links the [mise](https://mise.jdx.dev) config and installs its tools (the latest LTS Node and global npm packages), and installs Neovim. Options:
+The base setup installs common CLI packages (including fd, zoxide, delta, gh, tree and xdg-utils, which `.zshrc`, `.gitconfig` and the `bin/` scripts use), links the zsh, tmux, gitconfig and gtk configs, installs Oh My Zsh (with the zsh-autosuggestions and zsh-syntax-highlighting plugins), makes zsh your login shell, installs the JetBrainsMono Nerd Font, symlinks every `bin/` script into `/usr/local/bin`, links the [mise](https://mise.jdx.dev) config and installs its tools (the latest LTS Node and global npm packages), and installs Neovim. Options:
 
 | Option | Adds |
 | --- | --- |
 | `--kitty` | kitty and its config |
 | `--sway` | sway, waybar, fuzzel, swayosd, cliphist and other desktop tools (including python3-evdev for the controller volume chord), with their configs. Sway is added as a session on the login screen; the default session isn't changed. On Fedora, swayosd comes from its author's COPR repo |
 | `--steam` | Steam, which sway's couch mode (`Super+g`) runs. On Fedora it adds the RPM Fusion repos, on Debian and Ubuntu Valve's repo and 32-bit packages, and on Arch it turns on the multilib repo and installs the Vulkan driver for your GPU |
-| `--extras` | optional CLI tools: go, bat, htop, btop, tldr, gh, ffmpeg, yt-dlp, rsync, rclone and more |
+| `--extras` | optional CLI tools: go, bat, htop, btop, tldr, ffmpeg, yt-dlp, rsync, rclone and more |
 | `--flatpaks` | Flatpak and Flathub, and desktop apps: Brave, Chrome, Discord, Telegram, Bitwarden, VLC, OBS, GIMP, Postman, Gear Lever and more |
 | `--dev` | VS Code, Docker Engine and rustup. Log out and back in to use Docker without `sudo`. On Arch, VS Code is the open-source build, since Microsoft's is only in the AUR |
 | `--all` | all of the above |
@@ -44,6 +44,7 @@ The base setup installs common CLI packages (including fd, zoxide and delta, whi
 - existing dotfiles get backed up and replaced by links
 - every plugin in `lazy-lock.json` is installed, and every Mason package in `reinstall_nvim.sh`'s list
 - Node runs, and so do fd, zoxide and delta, which `.zshrc`, `.gitconfig` and the `bin/` scripts use (only Node with `--nvim-only`)
+- zsh is the login shell (not with `--nvim-only`)
 - the second run succeeds and changes nothing: it compares the files and links in the home folder, `/opt` and `/usr/local`, the package repo files and keys, the installed packages, Flatpak apps and remotes, and the `docker` group after each run
 
 It needs podman or docker, and passes any extra options on to the setup script:
@@ -60,7 +61,7 @@ Each top-level config folder is a [GNU Stow](https://www.gnu.org/software/stow/)
 | Package | Linked to |
 | --- | --- |
 | `zsh`, `tmux`, `gitconfig` | `~/.zshrc`, `~/.tmux.conf`, `~/.gitconfig` |
-| `nvim`, `kitty`, `sway`, `waybar`, `fuzzel`, `kanshi` | `~/.config/<package>` |
+| `nvim`, `kitty`, `sway`, `waybar`, `fuzzel` | `~/.config/<package>` |
 | `gtk` | `~/.config/gtk-3.0/gtk.css` (use `stow --no-folding gtk`) |
 | `opencode` | `~/.config/opencode/opencode.jsonc` (use `stow --no-folding opencode`) |
 | `mise` | `~/.config/mise/config.toml` (use `stow --no-folding mise`) |
@@ -72,6 +73,27 @@ See [`tutorials/sway.md`](tutorials/sway.md), [`tutorials/neovim.md`](tutorials/
 The Warsaw security module that Brazilian banks require isn't installed by the setup script. See [`tutorials/warsaw_setup.md`](tutorials/warsaw_setup.md) to install it.
 
 Secrets don't belong in this public repository. Keep them in `~/.env.zsh`, which `.zshrc` sources and which isn't tracked.
+
+### Per-machine settings
+
+These files aren't in the repository, so each machine can have its own. They're read after the shared settings and are optional:
+
+| File | For |
+| --- | --- |
+| `~/.env.zsh` | secrets, and zsh settings, aliases and `PATH` entries for this machine. Sourced at the end of `.zshrc`, so it overrides it |
+| `~/.gitconfig.local` | a work email, or another signing key. Included at the end of `.gitconfig` |
+| `~/.config/sway/config.local` | monitor names and positions (`set $display1 ...`, `set $display2_position ...`), `output` and `workspace` lines. It's inside the repo folder, but gitignored |
+
+### Commit signing
+
+`.gitconfig` signs every commit with `~/.ssh/id_ed25519.pub`. Add that key to GitHub as a signing key, or your commits show as Unverified:
+
+```bash
+gh auth refresh -h github.com -s admin:ssh_signing_key
+gh ssh-key add ~/.ssh/id_ed25519.pub --type signing
+```
+
+On a machine without that key, `git commit` fails. Create the key, or set another one in `~/.gitconfig.local` (`[user] signingkey = ...`).
 
 ### Neovim
 

@@ -9,6 +9,7 @@
 #   - every plugin in lazy-lock.json is installed
 #   - Node (installed with mise) runs, and so do fd, zoxide and delta, which
 #     .zshrc, .gitconfig and the bin/ scripts call (only Node with --nvim-only)
+#   - zsh is the login shell (not with --nvim-only)
 #   - a second run succeeds and changes nothing: files and symlinks in the
 #     home folder, /opt and /usr/local, package repo files and keys,
 #     installed packages, Flatpak apps and remotes, and the docker group
@@ -26,7 +27,7 @@ fedora) IMAGE=fedora:latest PREPARE="dnf install -y sudo findutils diffutils" ;;
 ubuntu) IMAGE=ubuntu:latest PREPARE="apt-get update && apt-get install -y sudo" ;;
 debian) IMAGE=debian:stable PREPARE="apt-get update && apt-get install -y sudo" ;;
 arch) IMAGE=archlinux:latest PREPARE="pacman -Syu --noconfirm --needed sudo" ;;
-*) sed -n '17,18s/^# //p' "$0" >&2 && exit 1 ;;
+*) sed -n '18,19s/^# //p' "$0" >&2 && exit 1 ;;
 esac
 shift
 
@@ -92,6 +93,13 @@ for tool in "${tools[@]}"; do
 	fi
 done
 echo "### These tools run: ${tools[*]}"
+
+if [ "$*" != "--nvim-only" ]; then
+	case "$(getent passwd root | cut -d: -f7)" in
+	*/zsh) echo '### zsh is the login shell' ;;
+	*) echo "### FAIL: the login shell isn't zsh" && exit 1 ;;
+	esac
+fi
 
 # --nvim-only only links the mise config
 linked=("${DOTFILES[@]}")

@@ -26,6 +26,11 @@ set $display2_position 1366,0
 set $primary DP-3 eDP-1
 set $secondary HDMI-A-1 HDMI-A-2 DP-1 DP-2 DP-4 DP-5
 
+# Per-machine settings, not in the repo (gitignored): monitor names and positions,
+# outputs, workspaces. Read here so it can change the variables above; sway skips
+# it if it's missing
+include ~/.config/sway/config.local
+
 input "type:keyboard" {
     xkb_layout br
     # xkb_options caps:swapescape
@@ -49,9 +54,9 @@ output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
 
 # Any monitor: highest resolution and refresh rate, with FreeSync (sway defaults to the
 # monitor's preferred mode, often 60Hz). Also handles monitors plugged in later
-exec_always ~/dotfiles/bin/sway_best_modes.sh
+exec_always sway_best_modes.sh
 # Laptop screen stays on the left; other monitors without a position are placed to the right automatically
-output eDP-1 position 0,0
+output $display1 position $display1_position
 #
 # Example configuration:
 #
@@ -62,7 +67,11 @@ output eDP-1 position 0,0
 
 ### Idle configuration
 #
+# Lock after 5 minutes idle and turn the screens off after 10 (fullscreen windows
+# inhibit this, see inhibit_idle below)
 exec swayidle -w \
+    timeout 300 'swaylock -f -c 000000' \
+    timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
     before-sleep 'swaymsg "output * dpms on"; playerctl pause; swaylock -f -c 000000' \
     after-resume "sleep 1; swaymsg output '*' dpms on; swaymsg output $display1 enable; swaymsg output $display1 power on"
 
@@ -278,7 +287,7 @@ for_window [all] inhibit_idle fullscreen
 # Focus the running Steam game (Steam gives games the class steam_app_<id>, Proton ones too).
 # With no game running, start couch mode: Steam's controller UI in fullscreen gamescope,
 # at the focused monitor's resolution and refresh rate
-bindsym $mod+g exec --no-startup-id swaymsg [class="^steam_app_"] focus || exec ~/dotfiles/bin/couch_mode.sh
+bindsym $mod+g exec --no-startup-id swaymsg [class="^steam_app_"] focus || exec couch_mode.sh
 
 # Take the power key and the lid from logind, so only the bindings here act on them
 exec systemd-inhibit --what=handle-power-key:handle-lid-switch sleep infinity
@@ -319,12 +328,12 @@ bindsym $mod+Control+Left workspace prev
 bindsym $mod+Control+Right workspace next
 
 # Switch display configuration
-bindsym --locked $altgr+5 exec swaymsg "output eDP-1 power on"
+bindsym --locked $altgr+5 exec swaymsg "output $display1 power on"
 bindsym --locked $altgr+0 exec "wlr-randr --output $display1 --off --output $display2 --off"
 bindsym --locked $altgr+1 exec "wlr-randr --output $display1 --on --output $display2 --off"
 bindsym --locked $altgr+2 exec "wlr-randr --output $display1 --pos $display1_position --on --output $display2 --pos $display2_position --on"
 bindsym --locked $altgr+3 exec "wlr-randr --output $display1 --off --output $display2 --on"
-bindsym $mod+p exec ~/dotfiles/bin/change_display_configuration.sh
+bindsym $mod+p exec change_display_configuration.sh $display1 $display1_position $display2 $display2_position
 
 # Execute command at startup
 exec swaymsg "workspace 1; exec $term; exec 'sleep 1 && swaymsg [app_id="^kitty$"] mark mark1'"
@@ -333,7 +342,7 @@ exec "dunst"
 exec "wl-paste --watch cliphist store"
 exec "swayosd-server"
 # Controller guide button + D-pad up/down changes the volume
-exec ~/dotfiles/bin/controller_volume.py
+exec controller_volume.py
 exec "blueman-applet"
 exec "playerctld daemon"
 exec "nm-applet --indicator"
@@ -429,10 +438,10 @@ bindsym $alt+Print exec bash -c 'grimshot savecopy area ~/Pictures/screenshot_$(
 bindsym $altgr+Print exec grimshot --notify savecopy active ~/Pictures/screenshot_$(date +%F_%H-%M-%S).png
 
 # Script shortcuts
-bindsym $mod+c exec ~/dotfiles/bin/finder.sh
-bindsym $mod+o exec ~/dotfiles/bin/open_pdf.sh
-bindsym $mod+Tab exec ~/dotfiles/bin/focus_window.sh
-bindsym $altgr+v exec ~/dotfiles/scripts/fuzzy_paste.sh
+bindsym $mod+c exec finder.sh
+bindsym $mod+o exec open_pdf.sh
+bindsym $mod+Tab exec focus_window.sh
+bindsym $altgr+v exec fuzzy_paste.sh
 
 bindsym $alt+v exec "cliphist list | fuzzel --dmenu -p 'Clipboard: ' | cliphist decode | wl-copy"
 bindsym $alt+Tab workspace back_and_forth

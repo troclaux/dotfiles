@@ -3,8 +3,9 @@
 input_file="exercises.txt"
 output_file="new_routine.txt"
 
-input_path="$HOME/dotfiles/scripts/$input_file"
-output_path="$HOME/dotfiles/scripts/$output_file"
+scripts_dir="$(dirname "$(readlink -f "$0")")"
+input_path="$scripts_dir/$input_file"
+output_path="$scripts_dir/$output_file"
 
 rm "$output_path"
 touch "$output_path"

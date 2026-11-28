@@ -1,3 +1,4 @@
 scripts/new_routine.txt
 scripts/buffer.txt
 __pycache__/
+sway/.config/sway/config.local

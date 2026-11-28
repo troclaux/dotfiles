@@ -1,19 +1,23 @@
 
-if [ -z "$TMUX" ] && [ -z "$SSH_CONNECTION" ]; then
-  tmux attach -d || tmux
+# Not in editors' embedded terminals (VS Code, JetBrains, Emacs). No attach -d:
+# that would detach the session from any other open terminal
+if [ -z "$TMUX" ] && [ -z "$SSH_CONNECTION" ] && [ -z "$INSIDE_EMACS" ] &&
+  [ "$TERM_PROGRAM" != vscode ] && [ "$TERMINAL_EMULATOR" != JetBrains-JediTerm ]; then
+  tmux attach || tmux
 fi
 
 # oh-my-zsh (lib/history.zsh) sets the rest: share_history, extended_history,
 # hist_verify, hist_ignore_dups, HISTSIZE=50000, SAVEHIST=10000
 setopt hist_reduce_blanks
 
-# PATH (~/.cargo/bin is added by ~/.cargo/env in ~/.zshenv)
+# PATH
 typeset -U path
 path=(
   $HOME/.opencode/bin
   $HOME/.local/bin
   $path
   $HOME/go/bin
+  $HOME/.cargo/bin
   $HOME/.turso
 )
 
@@ -95,8 +99,6 @@ plugins=(
 
 source $ZSH/oh-my-zsh.sh
 
-[ -f "$HOME/.env.zsh" ] && source "$HOME/.env.zsh"
-
 # Load fzf key bindings and completion
 
 # Ctrl+R => Fuzzy reverse search through shell history
@@ -120,9 +122,9 @@ export LANG=en_US.UTF-8
 
 # Preferred editor for local and remote sessions
 if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR='/usr/bin/vi'
+  export EDITOR=vi
 else
-  export EDITOR='/usr/bin/nvim'
+  export EDITOR=nvim
 fi
 
 # Compilation flags
@@ -132,7 +134,12 @@ unset NVIM_LOG_LEVEL
 export NVIM_LOG_FILE=/dev/null
 
 export GIT_EDITOR="$EDITOR"
-export DOTFILES="$HOME/dotfiles"
+# the repo this .zshrc links to: zsh/.zshrc's real path, two levels up
+if [[ -L ${(%):-%x} ]]; then
+  export DOTFILES="${${(%):-%x}:A:h:h}"
+else
+  export DOTFILES="$HOME/dotfiles"
+fi
 export NOTES="$HOME/Documents/notes"
 export PERSONAL="$HOME/Documents/personal"
 export DOCKER_BUILDKIT=1
@@ -166,13 +173,11 @@ alias ve='nvim .'
 alias vv="nvim ~/.env.zsh"
 alias vg="nvim -c 'Git | only'"
 alias vb="nvim -c \"normal '0\""
-alias vd="sudo nvim /etc/dnf/dnf.conf"
 alias vo="nvim -c 'lua Snacks.picker.recent()'"
 alias vl="nvim -c 'lua Snacks.picker.grep()'"
 alias vh='fc $(history | fzf --tac | awk "{print \$1}")'
 alias vf='file=$(fd --type f --hidden --exclude .git --max-depth 4 . ~ | fzf) && nvim "$file"'
 
-alias dnf="dnf5"
 alias cl="claude"
 alias lr="ls -R"
 alias py="python3"
@@ -184,9 +189,27 @@ alias cps="fc -ln -1000 | sort | uniq | fzf | wl-copy"
 alias ggraph="git --no-pager log --oneline --graph --all"
 alias rmp='file=$(fd --extension lua . ~/.config/nvim/lua/config ~/.config/nvim/lua/plugins | fzf) && rm "$file" && echo "🗑️ Plugin removed"'
 
-alias up="sudo dnf5 upgrade -y && flatpak update -y"
+function up {
+  if (( $+commands[dnf] )); then
+    sudo dnf upgrade -y
+  elif (( $+commands[apt-get] )); then
+    sudo apt-get update && sudo apt-get upgrade -y
+  else
+    sudo pacman -Syu --noconfirm
+  fi || return
+  if (( $+commands[flatpak] )); then
+    flatpak update -y
+  fi
+}
 
-alias dot="cd $HOME/dotfiles"
+# Fedora only
+if (( $+commands[dnf5] )); then
+  alias dnf="dnf5"
+  alias vd="sudo nvim /etc/dnf/dnf.conf"
+  alias cdr='cd /etc/yum.repos.d'
+fi
+
+alias dot='cd "$DOTFILES"'
 alias soz="source $HOME/.zshrc"
 alias trb="tree /usr/local/bin"
 alias trn="tree $HOME/.config/nvim/lua"
@@ -197,7 +220,6 @@ alias yt='yt-dlp -x --audio-format flac -o "~/Music/%(title)s.%(ext)s" --restric
 
 alias cds="cd ~/.ssh"
 alias cdb="cd /usr/local/bin"
-alias cdr='cd /etc/yum.repos.d'
 alias cdn="cd $HOME/.config/nvim"
 alias cdf='cd "$(fd --type d --hidden --exclude .git . "$HOME" | fzf)"'
 alias cdp='cd "$(fd --type d --hidden --exclude .git | fzf)"'
@@ -262,10 +284,16 @@ op() {
 eval "$(mise activate zsh)"
 
 autoload -U +X bashcompinit && bashcompinit
-complete -o nospace -C /usr/bin/terraform terraform
+if (( $+commands[terraform] )); then
+  complete -o nospace -C "$commands[terraform]" terraform
+fi
 
 
 # zoxide: z <dir>, zi to pick with fzf. Must come after compinit
 eval "$(zoxide init zsh)"
 
-alias ink='~/llm/llama.cpp/llama-server -m ~/llm/models/Inkling-2-Mini-UD-IQ3_XXS.gguf -dev Vulkan0 -ngl 99 -c 16384'
+alias ink='echo "Inkling serving at http://localhost:8080 (Ctrl+C to stop)"; ~/llm/llama.cpp-unsloth/llama-server -m ~/llm/models/Inkling-2-Mini-UD-IQ3_XXS.gguf -dev Vulkan0 -ngl 99 -c 16384 --port 8080 --jinja --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0'
+
+# Secrets and per-machine settings (not in the repo). Sourced last, so it can
+# override anything above
+[ -f "$HOME/.env.zsh" ] && source "$HOME/.env.zsh"

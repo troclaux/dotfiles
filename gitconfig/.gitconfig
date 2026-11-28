@@ -1,6 +1,8 @@
 [user]
 	name = Arthur Albuquerque
 	email = 20231694+troclaux@users.noreply.github.com
+	# sign commits with this SSH key (add it to GitHub as a signing key)
+	signingkey = ~/.ssh/id_ed25519.pub
 [credential "https://github.com"]
 	helper =
 	helper = !gh auth git-credential
@@ -14,6 +16,9 @@
 	followTags = true
 [commit]
 	verbose = true
+	gpgsign = true
+[gpg]
+	format = ssh
 [help]
 	autocorrect = prompt
 [rerere]
@@ -37,3 +42,7 @@
 	colorMoved = plain
 	mnemonicPrefix = true
 	renames = true
+# per-machine settings (work email, another signing key), not in the repo.
+# Last, so it overrides the settings above; git skips it if it's missing
+[include]
+	path = ~/.gitconfig.local

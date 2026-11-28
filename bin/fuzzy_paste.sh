@@ -1,6 +1,7 @@
 #!/bin/bash
 
-file="$HOME/dotfiles/scripts/buffer.txt"
+# scripts/buffer.txt in the repo this script is in (not tracked)
+file="$(dirname "$(dirname "$(readlink -f "$0")")")/scripts/buffer.txt"
 
 if [ ! -f "$file" ]; then
 	nvim "$file"

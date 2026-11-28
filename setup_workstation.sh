@@ -2,8 +2,8 @@
 #
 # Sets up a fresh Fedora, Ubuntu/Debian or Arch-based workstation.
 #
-# Always sets up: base packages, zsh with Oh My Zsh, tmux, gitconfig, gtk, the
-# JetBrainsMono Nerd Font, the helper scripts under bin/, mise with the tools in its
+# Always sets up: base packages, zsh with Oh My Zsh (as the login shell), tmux,
+# gitconfig, gtk, the JetBrainsMono Nerd Font, the helper scripts under bin/, mise with the tools in its
 # config (Node, npm packages) and Neovim (if not set up yet, see scripts/reinstall_nvim.sh).
 #
 # Safe to re-run. Existing dotfiles that would be overwritten are backed up
@@ -13,7 +13,7 @@
 #   --kitty           install kitty and link its config
 #   --sway            install sway and its tools, and link their configs
 #   --steam           install Steam (adds RPM Fusion on Fedora, multilib on Arch)
-#   --extras          install optional CLI tools (go, bat, btop, gh, ffmpeg, ...)
+#   --extras          install optional CLI tools (go, bat, btop, ffmpeg, ...)
 #   --flatpaks        install Flatpak, Flathub and desktop apps (browsers, Discord, GIMP, ...)
 #   --dev             install VS Code, Docker Engine and rustup
 #   --all             all of the above
@@ -65,7 +65,7 @@ if $INTERACTIVE; then
 	if ask "Install kitty?"; then WITH_KITTY=true; fi
 	if ask "Install sway and its desktop tools?"; then WITH_SWAY=true; fi
 	if ask "Install Steam?"; then WITH_STEAM=true; fi
-	if ask "Install extra CLI tools (go, bat, btop, gh, ffmpeg, ...)?"; then WITH_EXTRAS=true; fi
+	if ask "Install extra CLI tools (go, bat, btop, ffmpeg, ...)?"; then WITH_EXTRAS=true; fi
 	if ask "Install Flatpak apps (browsers, Discord, GIMP, ...)?"; then WITH_FLATPAKS=true; fi
 	if ask "Install dev tools (VS Code, Docker, rustup)?"; then WITH_DEV=true; fi
 fi
@@ -187,10 +187,11 @@ if $NVIM_ONLY; then
 	exit 0
 fi
 
-install_pkgs git xclip wl-clipboard unzip curl wget tmux fzf stow fontconfig zoxide git-delta
+# gh: .gitconfig's credential helper for GitHub; tree and xdg-utils: .zshrc and bin/ scripts
+install_pkgs git xclip wl-clipboard unzip curl wget tmux fzf stow fontconfig zoxide git-delta tree xdg-utils
 case "$PKG_MGR" in
-pacman) install_pkgs procps-ng fd ;;
-*) install_pkgs procps fd-find ;;
+pacman) install_pkgs procps-ng fd github-cli ;;
+*) install_pkgs procps fd-find gh ;;
 esac
 # Debian and Ubuntu name the binary fdfind; .zshrc and bin/ scripts call fd
 if [ "$PKG_MGR" = apt ]; then
@@ -205,11 +206,21 @@ step "zsh"
 log "Setting up zsh"
 case "$PKG_MGR" in
 apt) install_pkgs zsh passwd trash-cli ;;
-*) install_pkgs zsh which trash-cli ;;
+# util-linux: chsh (Debian and Ubuntu have it in passwd)
+*) install_pkgs zsh which trash-cli util-linux ;;
 esac
 
 backup_if_present "$HOME/.zshrc"
 (cd "$DOTFILES_DIR" && stow zsh)
+
+# make zsh the login shell (terminals other than kitty, SSH, the TTY)
+case "$(getent passwd "$(id -un)" | cut -d: -f7)" in
+*/zsh) ;;
+*)
+	log "Making zsh the login shell"
+	sudo chsh -s "$(command -v zsh)" "$(id -un)"
+	;;
+esac
 
 # after stow: KEEP_ZSHRC stops the installer from replacing the linked .zshrc
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
@@ -264,8 +275,9 @@ fi
 step "Helper scripts"
 log "Symlinking helper scripts into /usr/local/bin"
 sudo mkdir -p /usr/local/bin
-for name in sl tmux-windowizer tmux-sessionizer tmux-vimionizer tmux-cht.sh gclone; do
-	sudo ln -sfn "$DOTFILES_DIR/bin/$name" "/usr/local/bin/$name"
+# all of them: the sway config calls its scripts by name, so it works wherever the repo is
+for script in "$DOTFILES_DIR"/bin/*; do
+	sudo ln -sfn "$script" "/usr/local/bin/$(basename "$script")"
 done
 
 # ---------------------------------------------------------------------------
@@ -321,10 +333,10 @@ if $WITH_SWAY; then
 		;;
 	esac
 
-	for pkg in sway waybar fuzzel kanshi; do
+	for pkg in sway waybar fuzzel; do
 		backup_if_present "$HOME/.config/$pkg"
 	done
-	(cd "$DOTFILES_DIR" && stow sway waybar fuzzel kanshi)
+	(cd "$DOTFILES_DIR" && stow sway waybar fuzzel)
 fi
 
 # ---------------------------------------------------------------------------
@@ -386,9 +398,9 @@ if $WITH_EXTRAS; then
 	log "Installing extra packages"
 	install_pkgs bat htop btop gnome-tweaks ffmpeg yt-dlp rsync rclone openssl
 	case "$PKG_MGR" in
-	apt) install_pkgs golang gh tealdeer ;;
-	dnf) install_pkgs go gh xkill tldr ;;
-	pacman) install_pkgs go github-cli xorg-xkill tldr ;;
+	apt) install_pkgs golang tealdeer ;;
+	dnf) install_pkgs go xkill tldr ;;
+	pacman) install_pkgs go xorg-xkill tldr ;;
 	esac
 fi
 

@@ -114,6 +114,7 @@ Each key opens the app, or focuses it if it's already running.
 | `Ctrl+Alt+l` | Lock |
 | `Ctrl+Alt+s` / power key | Lock and suspend |
 | Closing the lid | Suspend (it locks first) |
+| 5 minutes idle | Lock (screens turn off after 10) |
 
 ## Terminal commands
 
@@ -134,4 +135,5 @@ The config is `sway/.config/sway/config`.
 - **Window rules**: `for_window [criteria] command` runs when a matching window opens, `assign` pins an app to a workspace and `no_focus` stops a window from taking focus. Match Wayland apps with `app_id=` and X11 apps (Steam, games, Brave) with `class=`.
 - **Modes**: a separate set of keybindings, like resize mode (`Super+r`).
 - **Autostart**: `exec` runs once when Sway starts, `exec_always` runs again on every reload.
-- **Idle**: `swayidle` locks before suspend. There's no idle timeout, so the screen never locks or turns off by itself, and fullscreen windows keep it awake.
+- **Idle**: `swayidle` locks the screen after 5 minutes idle, turns the monitors off after 10, and locks before suspend. Fullscreen windows (games, videos) keep it awake.
+- **Per-machine settings**: `~/.config/sway/config.local` (gitignored) is read right after the variables, so it can set this machine's `$display1`, `$display2` and their positions, plus `output` and `workspace` lines.

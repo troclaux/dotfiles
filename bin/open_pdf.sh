@@ -7,5 +7,5 @@ find_files=$(fd --unrestricted --follow --type f --max-depth 3 --extension pdf \
 selected_file=$(echo "$find_files" | fuzzel --dmenu -p "Select file to open: ")
 
 if [ -n "$selected_file" ]; then
-	flatpak run org.kde.okular "$selected_file"
+	xdg-open "$selected_file"
 fi
