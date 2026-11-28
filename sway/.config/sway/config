@@ -343,10 +343,11 @@ exec "lxpolkit"
 # Use command below to get class or app id
 # swaymsg -t get_tree | fzf | wl-copy
 assign [app_id="kitty"] workspace number 1
-assign [class="Brave-browser"] workspace number 2
+assign [app_id="brave-browser"] workspace number 2
 assign [app_id=".*vince"] workspace number 2
 assign [class="steam"] workspace number 3
-assign [app_id="rhythmbox"] workspace number 3
+assign [app_id="(?i)rhythmbox"] workspace number 3
+assign [class="(?i)rhythmbox"] workspace number 3
 assign [class="Docker Desktop"] workspace number 3
 assign [app_id="org.qbittorrent.qBittorrent"] workspace number 3
 assign [app_id=".*telegram.*"] workspace number 4
@@ -438,13 +439,13 @@ bindsym $alt+period exec flatpak run it.mijorus.smile
 
 # Application shortcuts
 # swaymsg -t get_tree | less
-bindsym $alt+j exec --no-startup-id swaymsg [app_id="brave-browser"] focus || exec flatpak run com.brave.Browser; exec "sleep 3 && swaymsg [class="Brave-browser"] mark mark2"
+bindsym $alt+j exec --no-startup-id swaymsg [app_id="brave-browser"] focus || exec flatpak run com.brave.Browser; exec "sleep 3 && swaymsg [app_id="brave-browser"] mark mark2"
 bindsym $alt+k exec --no-startup-id swaymsg [app_id=".*vince"] focus || exec evince; exec "sleep 1 && swaymsg [app_id=".*vince"] mark mark3"
 bindsym $alt+o exec --no-startup-id swaymsg [app_id="org.kde.okular"] focus || exec flatpak run org.kde.okular; exec "sleep 1 && swaymsg [app_id="org.kde.okular"] mark mark4"
 bindsym $alt+z exec --no-startup-id swaymsg [app_id="org.telegram.desktop"] focus || exec flatpak run org.telegram.desktop
 bindsym $alt+i exec --no-startup-id swaymsg [app_id="org.mozilla.firefox"] focus || exec firefox
 bindsym $alt+n exec --no-startup-id swaymsg [app_id="org.gnome.Nautilus"] focus || exec nautilus
-bindsym $alt+r exec --no-startup-id swaymsg [app_id="rhythmbox"] focus || exec rhythmbox
+bindsym $alt+r exec --no-startup-id swaymsg [app_id="(?i)rhythmbox"] focus || swaymsg [class="(?i)rhythmbox"] focus || exec rhythmbox
 
 # wtype keyboard bindings
 bindsym Menu exec sh -c 'wtype /'
