@@ -21,11 +21,6 @@ set $display1_position 0,0
 set $display2 HDMI-A-1
 set $display2_position 1366,0
 
-# Multi-monitor: workspaces go to the first connected output in each list
-# (desktop main monitor, laptop screen / any other connector)
-set $primary DP-3 eDP-1
-set $secondary HDMI-A-1 HDMI-A-2 DP-1 DP-2 DP-4 DP-5
-
 # Per-machine settings, not in the repo (gitignored): monitor names and positions,
 # outputs, workspaces. Read here so it can change the variables above; sway skips
 # it if it's missing
@@ -303,13 +298,10 @@ bindsym --locked $alt+XF86PowerOff exec reboot
 # Lock without suspending
 bindsym Ctrl+$alt+l exec swaylock -f -c 000000
 
-# Workspace management
-workspace 1 output $primary
-workspace 2 output $secondary $primary
-workspace 3 output $primary
-workspace 4 output $primary
-workspace 5 output $primary
-workspace 7 output $primary
+# Workspace management: which monitor each workspace opens on is per machine, in
+# config.local, for example:
+#   workspace 1 output DP-3
+#   workspace 2 output HDMI-A-1 DP-3
 
 # Focus another monitor / move the focused window to it (and follow)
 bindsym $mod+$alt+$left focus output left
@@ -435,12 +427,14 @@ bindsym $mod+Control+n exec dunstctl history-pop
 bindsym XF86MonBrightnessUp exec swayosd-client --brightness raise
 bindsym XF86MonBrightnessDown exec swayosd-client --brightness lower
 
-# Screenshot shortcuts
+# Screenshot shortcuts, saved to the Pictures folder (xdg-user-dir: it may be moved or
+# have a translated name)
+set $screenshot $(xdg-user-dir PICTURES)/screenshot_$(date +%F_%H-%M-%S).png
 bindsym Print exec grimshot --notify copy area
-bindsym Shift+Print exec grimshot --notify savecopy output ~/Pictures/screenshot_$(date +%F_%H-%M-%S).png
-bindsym $mod+Print exec grimshot --notify savecopy area ~/Pictures/screenshot_$(date +%F_%H-%M-%S).png
-bindsym $alt+Print exec bash -c 'grimshot savecopy area ~/Pictures/screenshot_$(date +%F_%H-%M-%S).png && xdg-open $(ls -t ~/Pictures/screenshot_*.png | head -n1)'
-bindsym $altgr+Print exec grimshot --notify savecopy active ~/Pictures/screenshot_$(date +%F_%H-%M-%S).png
+bindsym Shift+Print exec grimshot --notify savecopy output $screenshot
+bindsym $mod+Print exec grimshot --notify savecopy area $screenshot
+bindsym $alt+Print exec bash -c 'grimshot savecopy area $screenshot && xdg-open "$(ls -t "$(xdg-user-dir PICTURES)"/screenshot_*.png | head -n1)"'
+bindsym $altgr+Print exec grimshot --notify savecopy active $screenshot
 
 # Script shortcuts
 bindsym $mod+c exec finder.sh

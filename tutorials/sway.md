@@ -102,7 +102,7 @@ Each key opens the app, or focuses it if it's already running.
 | Keys | Action |
 | --- | --- |
 | `Print` | Area, copied to the clipboard |
-| `Shift+Print` | Whole screen, saved to `~/Pictures` and copied |
+| `Shift+Print` | Whole screen, saved to the Pictures folder and copied |
 | `Super+Print` | Area, saved and copied |
 | `Alt+Print` | Area, saved and opened |
 | `AltGr+Print` | Focused window, saved and copied |
@@ -136,4 +136,4 @@ The config is `sway/.config/sway/config`.
 - **Modes**: a separate set of keybindings, like resize mode (`Super+r`).
 - **Autostart**: `exec` runs once when Sway starts, `exec_always` runs again on every reload.
 - **Idle**: `swayidle` locks the screen after 5 minutes idle, turns the monitors off after 10, and locks before suspend. Fullscreen windows (games, videos) keep it awake.
-- **Per-machine settings**: `~/.config/sway/config.local` (gitignored) is read right after the variables, so it can set this machine's `$display1`, `$display2` and their positions, plus `output` and `workspace` lines.
+- **Per-machine settings**: `~/.config/sway/config.local` (gitignored) is read right after the variables, so it can set this machine's `$display1`, `$display2` and their positions, plus `output` lines and the `workspace N output ...` lines that put workspaces on monitors.
