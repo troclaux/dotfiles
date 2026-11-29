@@ -31,7 +31,7 @@ These open a session for a fixed folder:
 | `Ctrl+Space j` | `~/draft` |
 | `Ctrl+Space u` | `~/Documents/notes` |
 | `Ctrl+Space k` | `~/Documents/personal` |
-| `Ctrl+Space l` | `~/work/notes` |
+| `Ctrl+Space l` | `~/Documents/notes` |
 | `Ctrl+Space m` | `~/Music` |
 
 ### Windows
