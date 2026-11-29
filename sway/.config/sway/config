@@ -269,6 +269,8 @@ workspace_layout tabbed
 # Define exceptions for stacking layout
 # swaymsg -t get_tree | less
 for_window [app_id="it.mijorus.smile"] floating enable
+# Flameshot's overlay: fullscreen covers only one monitor, so float it from the top-left corner
+for_window [app_id="flameshot"] border pixel 0, floating enable, fullscreen disable, move absolute position 0 0
 for_window [app_id="org.gnome.Calculator"] floating enable
 for_window [window_role="pop-up"] floating enable
 for_window [window_role="dialog"] floating enable
@@ -435,6 +437,8 @@ bindsym Shift+Print exec grimshot --notify savecopy output $screenshot
 bindsym $mod+Print exec grimshot --notify savecopy area $screenshot
 bindsym $alt+Print exec bash -c 'grimshot savecopy area $screenshot && xdg-open "$(ls -t "$(xdg-user-dir PICTURES)"/screenshot_*.png | head -n1)"'
 bindsym $altgr+Print exec grimshot --notify savecopy active $screenshot
+# Flameshot: select an area, then draw on it before copying or saving
+bindsym Ctrl+Print exec flameshot gui
 
 # Script shortcuts
 bindsym $mod+c exec finder.sh

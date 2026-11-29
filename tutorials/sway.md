@@ -102,6 +102,7 @@ Each key opens the app, or focuses it if it's already running.
 | Keys | Action |
 | --- | --- |
 | `Print` | Area, copied to the clipboard |
+| `Ctrl+Print` | Flameshot: select an area and draw on it, then copy or save |
 | `Shift+Print` | Whole screen, saved to the Pictures folder and copied |
 | `Super+Print` | Area, saved and copied |
 | `Alt+Print` | Area, saved and opened |

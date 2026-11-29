@@ -28,7 +28,7 @@ The base setup installs common CLI packages (including fd, zoxide, delta, gh, tr
 | Option | Adds |
 | --- | --- |
 | `--kitty` | kitty and its config |
-| `--sway` | sway, waybar, fuzzel, swayosd, cliphist and other desktop tools (including python3-evdev for the controller volume chord), with their configs. Sway is added as a session on the login screen; the default session isn't changed. On Fedora, swayosd comes from its author's COPR repo |
+| `--sway` | sway, waybar, fuzzel, swayosd, cliphist, flameshot and other desktop tools (including python3-evdev for the controller volume chord), with their configs. Sway is added as a session on the login screen; the default session isn't changed. On Fedora, swayosd comes from its author's COPR repo |
 | `--steam` | Steam, which sway's couch mode (`Super+g`) runs. On Fedora it adds the RPM Fusion repos, on Debian and Ubuntu Valve's repo and 32-bit packages, and on Arch it turns on the multilib repo and installs the Vulkan driver for your GPU |
 | `--extras` | optional CLI tools: go, bat, htop, btop, tldr, ffmpeg, yt-dlp, rsync, rclone and more |
 | `--flatpaks` | Flatpak and Flathub, and desktop apps: Brave, Chrome, Discord, Telegram, Bitwarden, VLC, OBS, GIMP, Postman, Gear Lever and more |

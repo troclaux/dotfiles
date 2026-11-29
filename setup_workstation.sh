@@ -310,7 +310,7 @@ if $WITH_SWAY; then
 	install_pkgs sway swaylock swayidle swaybg waybar fuzzel wdisplays wlr-randr \
 		pavucontrol playerctl dunst wtype blueman network-manager-applet cliphist \
 		grim slurp wireplumber gnome-keyring xdg-desktop-portal-wlr xdg-desktop-portal-gtk jq \
-		xdg-user-dirs
+		xdg-user-dirs flameshot
 	# lxpolkit: password prompt for apps that need admin rights;
 	# python3-evdev: bin/controller_volume.py reads the controllers with it
 	case "$PKG_MGR" in
