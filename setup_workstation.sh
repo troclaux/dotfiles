@@ -312,10 +312,14 @@ if $WITH_SWAY; then
 		grim slurp wireplumber gnome-keyring xdg-desktop-portal-wlr xdg-desktop-portal-gtk jq \
 		xdg-user-dirs flameshot
 	# lxpolkit: password prompt for apps that need admin rights;
-	# python3-evdev: bin/controller_volume.py reads the controllers with it
+	# python3-evdev: bin/controller_volume.py reads the controllers with it;
+	# Qt's Wayland plugin: without it flameshot runs through XWayland, and the sway window
+	# rule for its overlay (app_id) doesn't match. No distro makes flameshot depend on it
 	case "$PKG_MGR" in
 	apt)
-		install_pkgs grimshot xwayland lxpolkit swayosd fonts-font-awesome python3-evdev
+		# qtwayland5: Debian's flameshot uses Qt 5; qt6-wayland: Ubuntu's uses Qt 6
+		install_pkgs grimshot xwayland lxpolkit swayosd fonts-font-awesome python3-evdev \
+			qt6-wayland qtwayland5
 		# gamescope (Steam couch mode, Super+g) is in Ubuntu but not in Debian
 		# madison only lists installable versions (show also succeeds for a referenced-only package)
 		if [ -n "$(apt-cache madison gamescope)" ]; then
@@ -329,11 +333,12 @@ if $WITH_SWAY; then
 			"https://copr.fedorainfracloud.org/coprs/erikreider/swayosd/repo/fedora-$fedora_version/erikreider-swayosd-fedora-$fedora_version.repo"
 		# sway-systemd: passes the session's environment to the portals (screen sharing)
 		install_pkgs grimshot xorg-x11-server-Xwayland lxpolkit swayosd sway-systemd \
-			fontawesome-fonts-all wshowkeys gamescope python3-evdev
+			fontawesome-fonts-all wshowkeys gamescope python3-evdev qt6-qtwayland
 		;;
 	pacman)
 		# lxsession provides lxpolkit; wshowkeys is only in the AUR
-		install_pkgs sway-contrib xorg-xwayland lxsession swayosd ttf-font-awesome gamescope python-evdev
+		install_pkgs sway-contrib xorg-xwayland lxsession swayosd ttf-font-awesome gamescope python-evdev \
+			qt6-wayland
 		;;
 	esac
 
