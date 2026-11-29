@@ -259,6 +259,11 @@ mouse_warping none
 # Title bar padding size
 titlebar_padding 10 2
 
+# Hide the title bar (tab bar) when a workspace has a single window.
+# --i3 only hides it for windows without a "normal" border, so use pixel borders
+default_border pixel 2
+hide_edge_borders --i3 smart
+
 # Set stacking layout for all workspaces
 workspace_layout tabbed
 
