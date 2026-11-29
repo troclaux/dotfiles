@@ -151,6 +151,7 @@ Runs the `claude` CLI in a split, using your Claude subscription. Log in once wi
 | `Space as` in a file explorer | Add the file under the cursor to the context |
 | `Space aa` / `Space ad` | Accept / reject the proposed diff |
 | `:w` / `:q` in a diff | Accept / reject it, after any edits of your own |
+| `Tab` in the Claude window | Leave it and go to the next window |
 | `Ctrl+\ Ctrl+n` | Leave terminal mode in the Claude window |
 
 ### Markdown

@@ -43,6 +43,13 @@ vim.keymap.set("n", "J", "mzJ`z")
 vim.keymap.set("n", "<Tab>", "<C-w>w", { desc = "Switch window" })
 -- without its own mapping, <C-i> falls back to the <Tab> one above and stops jumping forward
 vim.keymap.set("n", "<C-i>", "<C-i>", { desc = "Jump forward" })
+-- also in the Claude Code terminal, which otherwise gets every key
+vim.api.nvim_create_autocmd("TermOpen", {
+	pattern = "term://*claude*",
+	callback = function(args)
+		vim.keymap.set("t", "<Tab>", "<C-\\><C-n><C-w>w", { buffer = args.buf, desc = "Switch window" })
+	end,
+})
 
 -- Close all other windows
 vim.keymap.set("n", "ç", "<C-w>o", { desc = "Close all other windows" })
