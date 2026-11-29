@@ -84,7 +84,7 @@ These files aren't in the repository, so each machine can have its own. They're 
 | --- | --- |
 | `~/.env.zsh` | secrets, and zsh settings, aliases and `PATH` entries for this machine. Sourced at the end of `.zshrc`, so it overrides it |
 | `~/.gitconfig.local` | a work email, or another signing key. Included at the end of `.gitconfig` |
-| `~/.config/sway/config.local` | monitor names and positions (`set $display1 ...`, `set $display2_position ...`), `output` and `workspace` lines. It's inside the repo folder, but gitignored |
+| `~/.config/sway/config.local` | monitor names and positions (`set $display1 ...`, `set $display1_position ...`), `output` and `workspace` lines. It's inside the repo folder, but gitignored |
 
 ### Commit signing
 

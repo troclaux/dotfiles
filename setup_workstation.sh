@@ -305,7 +305,7 @@ if $WITH_SWAY; then
 	log "Setting up sway"
 	# portals: screen sharing and file pickers; gnome-keyring: saved passwords;
 	# wireplumber: wpctl; grim and slurp: grimshot's capture and area selection;
-	# jq: bin/sway_best_modes.sh and bin/couch_mode.sh read monitor modes with it;
+	# jq: bin/sway_best_modes.sh, bin/couch_mode.sh and bin/change_display_configuration.sh read monitor info with it;
 	# xdg-user-dirs: the screenshot bindings find the Pictures folder with xdg-user-dir
 	install_pkgs sway swaylock swayidle swaybg waybar fuzzel wdisplays wlr-randr \
 		pavucontrol playerctl dunst wtype blueman network-manager-applet cliphist \

@@ -19,7 +19,6 @@ set $term "kitty"
 set $display1 eDP-1
 set $display1_position 0,0
 set $display2 HDMI-A-1
-set $display2_position 1366,0
 
 # Per-machine settings, not in the repo (gitignored): monitor names and positions,
 # outputs, workspaces. Read here so it can change the variables above; sway skips
@@ -330,9 +329,9 @@ bindsym $mod+Control+Right workspace next
 bindsym --locked $altgr+5 exec swaymsg "output $display1 power on"
 bindsym --locked $altgr+0 exec "wlr-randr --output $display1 --off --output $display2 --off"
 bindsym --locked $altgr+1 exec "wlr-randr --output $display1 --on --output $display2 --off"
-bindsym --locked $altgr+2 exec "wlr-randr --output $display1 --pos $display1_position --on --output $display2 --pos $display2_position --on"
+bindsym --locked $altgr+2 exec change_display_configuration.sh $display1 $display1_position $display2 2
 bindsym --locked $altgr+3 exec "wlr-randr --output $display1 --off --output $display2 --on"
-bindsym $mod+p exec change_display_configuration.sh $display1 $display1_position $display2 $display2_position
+bindsym $mod+p exec change_display_configuration.sh $display1 $display1_position $display2
 
 # Execute command at startup
 exec swaymsg "workspace 1; exec $term; exec 'sleep 1 && swaymsg [app_id="^kitty$"] mark mark1'"
