@@ -441,9 +441,10 @@ bindsym Ctrl+Print exec flameshot gui
 
 # Script shortcuts
 bindsym $mod+c exec finder.sh
-bindsym $mod+o exec open_pdf.sh
+bindsym $mod+o exec finder.sh pdf
 bindsym $mod+Tab exec focus_window.sh
 bindsym $altgr+v exec fuzzy_paste.sh
+bindsym $altgr+p exec paste_prompt.sh
 
 bindsym $alt+v exec "cliphist list | fuzzel --dmenu -p 'Clipboard: ' | cliphist decode | wl-copy"
 bindsym $alt+Tab workspace back_and_forth

@@ -96,6 +96,7 @@ Each key opens the app, or focuses it if it's already running.
 | Media keys, or `AltGr+j` / `AltGr+k` / `AltGr+l` | Previous / play-pause / next |
 | `Super+Shift+n` / `Super+Ctrl+n` | Dismiss / reopen last notification |
 | `Alt+v` | Clipboard history |
+| `AltGr+p` | Pick a prompt from `prompts/` and type it |
 
 ### Screenshots
 
