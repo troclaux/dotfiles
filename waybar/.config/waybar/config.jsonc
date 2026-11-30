@@ -184,7 +184,9 @@
         // "tooltip-format": "{ifname} via {gwaddr} ",
         "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
         "format-linked": "{ifname} (No IP) ",
-        "format-disconnected": "Disconnected ⚠"
+        "format-disconnected": "Disconnected ⚠",
+        // gnome-control-center hides its panels outside GNOME, hence XDG_CURRENT_DESKTOP
+        "on-click": "XDG_CURRENT_DESKTOP=GNOME gnome-control-center wifi"
         // "format-alt": "{ifname}: {ipaddr}/{cidr}",
     },
     "sway/window": {

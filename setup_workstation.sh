@@ -306,11 +306,12 @@ if $WITH_SWAY; then
 	# portals: screen sharing and file pickers; gnome-keyring: saved passwords;
 	# wireplumber: wpctl; grim and slurp: grimshot's capture and area selection;
 	# jq: bin/sway_best_modes.sh, bin/couch_mode.sh and bin/change_display_configuration.sh read monitor info with it;
-	# xdg-user-dirs: the screenshot bindings find the Pictures folder with xdg-user-dir
+	# xdg-user-dirs: the screenshot bindings find the Pictures folder with xdg-user-dir;
+	# gnome-control-center: clicking waybar's network module opens its Wi-Fi panel
 	install_pkgs sway swaylock swayidle swaybg waybar fuzzel wdisplays wlr-randr \
 		pavucontrol playerctl dunst wtype blueman network-manager-applet cliphist \
 		grim slurp wireplumber gnome-keyring xdg-desktop-portal-wlr xdg-desktop-portal-gtk jq \
-		xdg-user-dirs flameshot
+		xdg-user-dirs flameshot gnome-control-center
 	# lxpolkit: password prompt for apps that need admin rights;
 	# python3-evdev: bin/controller_volume.py reads the controllers with it;
 	# Qt's Wayland plugin: without it flameshot runs through XWayland, and the sway window
