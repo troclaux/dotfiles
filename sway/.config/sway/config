@@ -232,6 +232,11 @@ mode "resize" {
     bindsym Escape mode "default"
 }
 bindsym $mod+r mode "resize"
+# Or hold $mod and scroll over a window: the wheel changes its height, with Shift its width
+bindsym --whole-window $mod+button4 resize grow height 5 px or 5 ppt
+bindsym --whole-window $mod+button5 resize shrink height 5 px or 5 ppt
+bindsym --whole-window $mod+Shift+button4 resize grow width 5 px or 5 ppt
+bindsym --whole-window $mod+Shift+button5 resize shrink width 5 px or 5 ppt
 
 #
 # Status Bar:
@@ -278,6 +283,9 @@ for_window [app_id="blueman-manager"] floating enable
 for_window [app_id="nm-connection-editor"] floating enable
 for_window [app_id="org.gnome.Settings"] floating enable
 for_window [class="steam" title="^(Friends List|Steam Settings)$"] floating enable
+# Picture-in-picture videos (Brave: "Picture in picture", Firefox: "Picture-in-Picture")
+# float and stay visible on every workspace
+for_window [title="(?i)^picture.in.picture$"] floating enable, sticky enable
 
 # Steam: keep notification toasts from stealing focus from games (controller stops responding)
 for_window [class="steam" title="^notificationtoasts"] floating enable
@@ -444,6 +452,8 @@ bindsym Ctrl+Print exec flameshot gui
 bindsym $mod+c exec finder.sh
 bindsym $mod+o exec finder.sh pdf
 bindsym $mod+Tab exec focus_window.sh
+# Search the keybindings and run one
+bindsym $mod+F1 exec sway_keys.sh
 bindsym $altgr+v exec fuzzy_paste.sh
 bindsym $altgr+p exec paste_prompt.sh
 

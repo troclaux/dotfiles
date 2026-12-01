@@ -19,6 +19,7 @@ Sway is installed by `./setup_workstation.sh --sway`. It's added as an extra ses
 | --- | --- |
 | `Super+Return` | Open or focus the kitty terminal |
 | `Super+d` | App launcher (fuzzel) |
+| `Super+F1` | Search the keybindings and run one |
 | `Super+q` / `Alt+F4` | Close window |
 | `Super+Shift+c` | Reload config |
 | `Super+Shift+e` | Exit Sway (asks first) |
@@ -34,6 +35,7 @@ Sway is installed by `./setup_workstation.sh --sway`. It's added as an extra ses
 | `Super+space` | Switch focus between floating and tiled windows |
 | Hold `Super` + drag | Move a floating window (right-drag resizes it) |
 | `Super+r`, then `h/j/k/l`, then `Esc` | Resize mode |
+| `Super` + scroll / `Super+Shift` + scroll | Resize the window under the mouse: height / width |
 | `Super+Tab` | Window picker |
 
 ### Layout
