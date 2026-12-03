@@ -255,6 +255,10 @@ include /etc/sway/config.d/*
 # Disable sway from automatically moving when focusing on another output
 mouse_warping none
 
+# Focus a window that asks to be activated instead of marking it urgent, so
+# opening a PDF that Evince already has open focuses its window
+focus_on_window_activation focus
+
 # Title bar padding size
 titlebar_padding 10 2
 
@@ -345,6 +349,8 @@ bindsym $mod+p exec change_display_configuration.sh $display1 $display1_position
 # Execute command at startup
 exec swaymsg "workspace 1; exec $term; exec 'sleep 1 && swaymsg [app_id="^kitty$"] mark mark1'"
 exec "dunst"
+# Clicking a notification focuses the window that sent it
+exec dunst_focus.sh
 # Clipboard history (Alt+v)
 exec "wl-paste --watch cliphist store"
 exec "swayosd-server"
@@ -432,6 +438,8 @@ bindsym --locked XF86AudioNext exec playerctl next
 # Notifications
 bindsym $mod+Shift+n exec dunstctl close
 bindsym $mod+Control+n exec dunstctl history-pop
+# Focus the window that sent the latest notification
+bindsym $mod+u exec dunst_focus.sh --last
 
 # Control brightness with Fn+F3 and Fn+F4
 bindsym XF86MonBrightnessUp exec swayosd-client --brightness raise

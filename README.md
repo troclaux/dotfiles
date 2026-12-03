@@ -62,7 +62,7 @@ Each top-level config folder is a [GNU Stow](https://www.gnu.org/software/stow/)
 | --- | --- |
 | `zsh`, `tmux` | `~/.zshrc`, `~/.tmux.conf` |
 | `gitconfig` | `~/.gitconfig` and `~/.config/git/allowed_signers` (use `stow --no-folding gitconfig`) |
-| `nvim`, `kitty`, `sway`, `waybar`, `fuzzel` | `~/.config/<package>` |
+| `nvim`, `kitty`, `sway`, `waybar`, `fuzzel`, `dunst` | `~/.config/<package>` |
 | `gtk` | `~/.config/gtk-3.0/gtk.css` (use `stow --no-folding gtk`) |
 | `mise` | `~/.config/mise/config.toml` (use `stow --no-folding mise`) |
 

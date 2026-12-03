@@ -97,6 +97,8 @@ Each key opens the app, or focuses it if it's already running.
 | `AltGr+x` / `AltGr+z` | Microphone volume up / down |
 | Media keys, or `AltGr+j` / `AltGr+k` / `AltGr+l` | Previous / play-pause / next |
 | `Super+Shift+n` / `Super+Ctrl+n` | Dismiss / reopen last notification |
+| `Super+u` | Focus the window that sent the latest notification |
+| Left click on a notification | Run its default action and focus the window that sent it (only notifications with a default action; for notify-send, pass `-A default=Open`) |
 | `Alt+v` | Clipboard history |
 | `AltGr+p` | Pick a prompt from `prompts/` and type it |
 

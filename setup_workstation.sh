@@ -305,7 +305,7 @@ if $WITH_SWAY; then
 	log "Setting up sway"
 	# portals: screen sharing and file pickers; gnome-keyring: saved passwords;
 	# wireplumber: wpctl; grim and slurp: grimshot's capture and area selection;
-	# jq: bin/sway_best_modes.sh, bin/couch_mode.sh and bin/change_display_configuration.sh read monitor info with it;
+	# jq: bin/sway_best_modes.sh, bin/couch_mode.sh, bin/change_display_configuration.sh and bin/dunst_focus.sh read sway's info with it;
 	# xdg-user-dirs: the screenshot bindings find the Pictures folder with xdg-user-dir;
 	# gnome-control-center: clicking waybar's network module opens its Wi-Fi panel
 	install_pkgs sway swaylock swayidle swaybg waybar fuzzel wdisplays wlr-randr \
@@ -343,10 +343,10 @@ if $WITH_SWAY; then
 		;;
 	esac
 
-	for pkg in sway waybar fuzzel; do
+	for pkg in sway waybar fuzzel dunst; do
 		backup_if_present "$HOME/.config/$pkg"
 	done
-	(cd "$DOTFILES_DIR" && stow sway waybar fuzzel)
+	(cd "$DOTFILES_DIR" && stow sway waybar fuzzel dunst)
 fi
 
 # ---------------------------------------------------------------------------

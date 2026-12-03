@@ -1,0 +1,5 @@
+# Settings not set here keep dunst's defaults (see /etc/xdg/dunst/dunstrc)
+[global]
+    # Left click runs the notification's default action and closes it;
+    # bin/dunst_focus.sh then focuses the window of the app that sent it
+    mouse_left_click = do_action, close_current
