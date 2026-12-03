@@ -95,9 +95,9 @@ bindswitch --reload --locked lid:on exec systemctl suspend
 # Basics:
 #
     # Start a terminal
-    bindsym $mod+Return exec --no-startup-id swaymsg [app_id="^kitty$"] focus || exec $term; exec "sleep 0.5 && swaymsg [app_id="^kitty$"] mark mark1"
-    bindsym $alt+Return exec --no-startup-id swaymsg [app_id="^kitty$"] focus || exec $term; exec "sleep 0.5 && swaymsg [app_id="^kitty$"] mark mark1"
-    bindsym $alt+h exec --no-startup-id swaymsg [app_id="^kitty$"] focus || exec $term; exec "sleep 0.5 && swaymsg [app_id="^kitty$"] mark mark1"
+    bindsym $mod+Return exec --no-startup-id swaymsg [app_id="^kitty$"] focus || exec $term
+    bindsym $alt+Return exec --no-startup-id swaymsg [app_id="^kitty$"] focus || exec $term
+    bindsym $alt+h exec --no-startup-id swaymsg [app_id="^kitty$"] focus || exec $term
 
     # Kill focused window
     bindsym $mod+Shift+q kill
@@ -348,7 +348,7 @@ bindsym --locked $altgr+3 exec "wlr-randr --output $display1 --off --output $dis
 bindsym $mod+p exec change_display_configuration.sh $display1 $display1_position $display2
 
 # Execute command at startup
-exec swaymsg "workspace 1; exec $term; exec 'sleep 1 && swaymsg [app_id="^kitty$"] mark mark1'"
+exec swaymsg "workspace 1; exec $term"
 exec "dunst"
 # Clicking a notification focuses the window that sent it
 exec dunst_focus.sh
@@ -474,9 +474,9 @@ bindsym $alt+period exec flatpak run it.mijorus.smile
 
 # Application shortcuts
 # swaymsg -t get_tree | less
-bindsym $alt+j exec --no-startup-id swaymsg [app_id="brave-browser"] focus || exec flatpak run com.brave.Browser; exec "sleep 3 && swaymsg [app_id="brave-browser"] mark mark2"
-bindsym $alt+k exec --no-startup-id swaymsg [app_id=".*vince"] focus || exec evince; exec "sleep 1 && swaymsg [app_id=".*vince"] mark mark3"
-bindsym $alt+o exec --no-startup-id swaymsg [app_id="org.kde.okular"] focus || exec flatpak run org.kde.okular; exec "sleep 1 && swaymsg [app_id="org.kde.okular"] mark mark4"
+bindsym $alt+j exec --no-startup-id swaymsg [app_id="brave-browser"] focus || exec flatpak run com.brave.Browser
+bindsym $alt+k exec --no-startup-id swaymsg [app_id=".*vince"] focus || exec evince
+bindsym $alt+o exec --no-startup-id swaymsg [app_id="org.kde.okular"] focus || exec flatpak run org.kde.okular
 bindsym $alt+z exec --no-startup-id swaymsg [app_id="org.telegram.desktop"] focus || exec flatpak run org.telegram.desktop
 bindsym $alt+i exec --no-startup-id swaymsg [app_id="org.mozilla.firefox"] focus || exec firefox
 bindsym $alt+n exec --no-startup-id swaymsg [app_id="org.gnome.Nautilus"] focus || exec nautilus
