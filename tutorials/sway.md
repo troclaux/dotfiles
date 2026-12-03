@@ -60,7 +60,7 @@ New windows open as tabs.
 | `Alt+Tab` | Back to the previous workspace |
 | `Super+Escape` / `Alt+Escape` | Hide window to the scratchpad / show it |
 
-Apps open on fixed workspaces: kitty on 1, browsers on 2, Steam on 3, Telegram on 4, Okular on 5, Firefox on 7.
+Apps open on fixed workspaces: kitty on 1, browsers on 2, Steam on 3, Telegram, Grok Bot and OpenBot on 4, Okular on 5, Firefox on 7.
 
 ### Monitors
 
@@ -85,6 +85,8 @@ Each key opens the app, or focuses it if it's already running.
 | `Alt+k` | Evince |
 | `Alt+o` | Okular |
 | `Alt+r` | Rhythmbox |
+| `Alt+g` | Grok Bot |
+| `Alt+b` | OpenBot |
 | `Super+g` | Focus the running Steam game; with none running, Steam couch mode in gamescope, at the focused monitor's resolution and refresh rate (quit Steam first) |
 
 ### Media, notifications and clipboard

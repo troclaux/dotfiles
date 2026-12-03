@@ -286,6 +286,7 @@ for_window [app_id="pavucontrol"] floating enable
 for_window [app_id="blueman-manager"] floating enable
 for_window [app_id="nm-connection-editor"] floating enable
 for_window [app_id="org.gnome.Settings"] floating enable
+for_window [app_id="it.mijorus.gearlever"] floating enable
 for_window [class="steam" title="^(Friends List|Steam Settings)$"] floating enable
 # Picture-in-picture videos (Brave: "Picture in picture", Firefox: "Picture-in-Picture")
 # float and stay visible on every workspace
@@ -374,6 +375,8 @@ assign [class="(?i)rhythmbox"] workspace number 3
 assign [class="Docker Desktop"] workspace number 3
 assign [app_id="org.qbittorrent.qBittorrent"] workspace number 3
 assign [app_id=".*telegram.*"] workspace number 4
+assign [app_id="^grok-bot$"] workspace number 4
+assign [app_id="^openbot$"] workspace number 4
 assign [app_id="org.kde.okular"] workspace number 5
 assign [app_id="org.mozilla.firefox"] workspace number 7
 
@@ -478,6 +481,8 @@ bindsym $alt+z exec --no-startup-id swaymsg [app_id="org.telegram.desktop"] focu
 bindsym $alt+i exec --no-startup-id swaymsg [app_id="org.mozilla.firefox"] focus || exec firefox
 bindsym $alt+n exec --no-startup-id swaymsg [app_id="org.gnome.Nautilus"] focus || exec nautilus
 bindsym $alt+r exec --no-startup-id swaymsg [app_id="(?i)rhythmbox"] focus || swaymsg [class="(?i)rhythmbox"] focus || exec rhythmbox
+bindsym $alt+g exec --no-startup-id swaymsg [app_id="^grok-bot$"] focus || exec grok-bot
+bindsym $alt+b exec --no-startup-id swaymsg [app_id="^openbot$"] focus || exec ~/AppImages/openbot.appimage
 
 # wtype keyboard bindings
 bindsym Menu exec sh -c 'wtype /'
